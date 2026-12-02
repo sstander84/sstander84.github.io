@@ -41,8 +41,11 @@ OPP 4:
 Neuroanatomy:
 [Both Exams](https://sstander84.github.io/neuroanatomy.html)
 
-Nervous systtem:
+Nervous system:
 [Both Exams](https://sstander84.github.io/neurology.html)
+
+Human Sexuality:
+[Final Exam](https://sstander84.github.io/human_sexuality.html)
 
 [Sacrum/Pelvis DX practice](https://sstander84.github.io/sacrumdx.html)
 
