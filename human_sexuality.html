@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Sexuality — Final</title>
+<style>
+/* Palette, type and components follow the shared exam-site template (opp4/neurology). */
+:root{
+  --txt:#12141d; --txt2:#3d4155; --muted:#6c7188; --faint:#9aa0b4; --disabled:#c9cddb;
+  --border:#e4e7f0; --divider:#eef0f6; --track:#eef0f8; --inset:#f6f7fc; --rail:#fbfcff;
+  --surface:#ffffff; --page:#ffffff;
+  --head-bg:#0f172a; --head-border:transparent; --head-track:#1e293b; --head-line:#334155; --head-dim:#94a3b8;
+  --ok:#15803d; --ok2:#16a34a; --ok-tint:#dcfce7;
+  --bad:#b91c1c; --bad2:#dc2626; --bad-tint:#fee2e2;
+  --amber:#d97706; --amber-deep:#b45309; --amber-tint:#fef3c7; --amber-border:#f59e0b;
+  --cyan-deep:#0284c7; --cyan-tint:#e0f2fe;
+  --warn-bg:#fffbeb; --warn-border:#fde68a; --warn-txt:#78350f;
+  --hl:#fef08a; --hl-txt:#422006;
+  /* accent for this site: rose */
+  --accent:#e11d74; --accent-solid:#c2185b; --accent-ink:#a3134c;
+  --accent-tint:#fde7f0; --accent-track:#f9b6d2; --accent-glow:rgba(225,29,116,.32);
+  --sh-card:0 1px 3px rgba(20,10,40,.07);
+  --sh-btn:0 3px 10px var(--accent-glow);
+}
+body.dark{
+  --txt:#f2f2f8; --txt2:#c9cddb; --muted:#787d99; --faint:#4c4f66; --disabled:#4c4f66;
+  --border:#2c2e3d; --divider:#22242f; --track:#22242f; --inset:#15161e; --rail:#0f1017;
+  --surface:#12131b; --page:#0b0c11;
+  --head-bg:#060709; --head-border:#22242f;
+  --ok:#16a34a; --ok2:#4ade80; --ok-tint:#0f2e1c;
+  --bad:#dc2626; --bad2:#f87171; --bad-tint:#2d1117;
+  --amber:#fbbf24; --amber-deep:#fbbf24; --amber-tint:#3a2c0a; --amber-border:#b45309;
+  --cyan-deep:#38bdf8; --cyan-tint:#0c2b3a;
+  --warn-bg:#241a06; --warn-border:#78500a; --warn-txt:#e6d3a3;
+  --hl:#4a3b0a; --hl-txt:#fde68a;
+  --accent:#f472b6; --accent-solid:#c2185b; --accent-ink:#f9a8d4;
+  --accent-tint:#2e0f1d; --accent-track:#831843;
+  --sh-card:0 1px 3px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--page);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+::-webkit-scrollbar{width:9px;height:9px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px;}
+::-webkit-scrollbar-thumb:hover{background:var(--accent);}
+.hidden{display:none!important;}
+
+/* ===== header ===== */
+#topbar{position:sticky;top:0;z-index:100;background:var(--head-bg);color:#fff;padding:12px 18px;
+  display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--head-border);flex-wrap:wrap;row-gap:10px;}
+.hdot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex:none;}
+.hname{font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap;flex:none;cursor:pointer;color:#fff;}
+.hexams{display:flex;gap:4px;flex:none;flex-wrap:wrap;}
+.hexam{font-weight:700;font-size:13px;padding:6px 13px;border-radius:8px;color:var(--head-dim);white-space:nowrap;}
+.hexam:hover{color:#fff;background:var(--head-track);}
+.hexam.on{background:var(--accent-solid);color:#fff;font-weight:800;}
+.hmid{flex:1 1 300px;display:flex;align-items:center;gap:12px;min-width:0;}
+.hmeter{flex:1;height:10px;border-radius:5px;background:var(--head-track);overflow:hidden;min-width:90px;display:flex;}
+.hmeter i{display:block;height:100%;transition:width .2s ease;}
+.hmeter .mok{background:#16a34a;} .hmeter .mbad{background:#dc2626;}
+.hstats{font-size:12.5px;font-weight:700;color:#cbd5e1;white-space:nowrap;}
+.hstats b{color:#fff;font-weight:800;}
+.hstats .dim{color:var(--head-dim);font-weight:600;}
+.htools{display:flex;gap:6px;flex-wrap:wrap;}
+.htool{border:1px solid var(--head-line);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;color:#e2e8f0;white-space:nowrap;}
+.htool:hover{background:var(--head-track);border-color:var(--head-dim);}
+.htool.on{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff;}
+.htool .n{opacity:.72;font-weight:800;}
+.htool.moon{font-size:15px;line-height:1;padding:6px 11px;}
+
+/* ===== layout ===== */
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);min-height:calc(100vh - 56px);}
+.lrail{border-right:1px solid var(--border);padding:16px 12px 18px;background:var(--rail);
+  position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;}
+main{padding:22px 34px 60px;min-width:0;background:var(--page);}
+
+/* ===== left rail ===== */
+.rlabel{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:2px 6px 9px;}
+.modes{display:flex;flex-direction:column;gap:5px;margin-bottom:16px;}
+.mode{display:flex;align-items:center;border-radius:10px;text-align:left;width:100%;
+  border:1px solid var(--border);background:var(--surface);transition:transform .12s,box-shadow .12s;}
+.mode:hover{transform:translateY(-1px);box-shadow:var(--sh-card);}
+.mode .body{flex:1;padding:9px 13px 10px;min-width:0;display:flex;flex-direction:column;gap:3px;}
+.mode .t{font-size:13.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;}
+.mode .s{font-size:11px;color:var(--muted);line-height:1.35;}
+.mode .chev{padding:0 12px;font-size:15px;font-weight:800;}
+.mode.m-guide{background:var(--amber-tint);border-color:var(--amber-border);} .mode.m-guide .t,.mode.m-guide .chev{color:var(--amber-deep);}
+.mode.m-packet{background:var(--accent-tint);border-color:var(--accent-solid);} .mode.m-packet .t,.mode.m-packet .chev{color:var(--accent-ink);}
+.mode.m-tq{background:var(--cyan-tint);border-color:var(--cyan-deep);} .mode.m-tq .t,.mode.m-tq .chev{color:var(--cyan-deep);}
+.mode.m-mix{background:linear-gradient(135deg,#4c1d95,#1d4ed8);border-color:transparent;}
+.mode.m-mix .t,.mode.m-mix .s,.mode.m-mix .chev{color:#fff;} .mode.m-mix .s{opacity:.88;}
+body.dark .mode.m-mix{background:linear-gradient(135deg,#3b1a78,#1e3a8a);}
+.mode.on{box-shadow:0 0 0 2px var(--accent-solid),var(--sh-card);}
+.leclist{display:flex;flex-direction:column;gap:2px;}
+.lecrow{display:flex;align-items:flex-start;gap:9px;padding:8px 9px;border-radius:9px;width:100%;text-align:left;transition:background .12s;}
+.lecrow:hover{background:var(--inset);}
+.lecrow .num{width:24px;flex:none;text-align:right;font-size:12px;font-weight:800;color:var(--faint);margin-top:1px;}
+.lecrow .mid{flex:1;min-width:0;}
+.lecrow .ttl{font-size:13px;font-weight:600;color:var(--txt2);line-height:1.32;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.lecrow .bar{height:5px;border-radius:3px;margin-top:6px;overflow:hidden;display:flex;background:var(--track);}
+.lecrow .bar i{display:block;height:100%;}
+.lecrow .bar .r{background:var(--ok);} .lecrow .bar .w{background:var(--bad2);} .lecrow .bar .g{background:var(--amber);}
+.lecrow .pct{min-width:42px;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-top:1px;}
+.lecrow .pct .acc{font-size:12px;font-weight:800;color:var(--disabled);line-height:1.1;}
+.lecrow .pct .acc.ok{color:var(--ok);} .lecrow .pct .acc.bad{color:var(--bad);}
+.lecrow .pct .qn{font-size:10.5px;font-weight:700;color:var(--faint);line-height:1.1;white-space:nowrap;}
+.lecrow.active{background:var(--accent-tint);}
+.lecrow.active .num{color:var(--accent-ink);}
+.lecrow.active .ttl{font-weight:700;color:var(--txt);}
+.lecrow.active .bar{background:var(--accent-track);}
+.lecrow .tick{color:var(--ok);font-weight:900;}
+.subhead{display:flex;align-items:center;gap:8px;padding:0 9px;margin:6px 0 5px;}
+.subhead .nm{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap;}
+.subhead .ln{flex:1;height:1px;background:var(--border);}
+.subhead .ct{font-size:10px;font-weight:800;color:var(--faint);}
+
+/* ===== main: headers ===== */
+.lechead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.lechead h1{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25;}
+.onpill{font-size:10.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:20px;background:var(--accent-tint);color:var(--accent-ink);}
+.sub{color:var(--muted);font-size:12.5px;margin-top:4px;}
+.lecacc{display:flex;align-items:center;gap:12px;margin:14px 0 18px;flex-wrap:wrap;}
+.lecacc .l{font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+.lecacc .bar{width:210px;height:8px;border-radius:5px;background:var(--track);overflow:hidden;display:flex;}
+.lecacc .bar i{display:block;height:100%;}
+.lecacc .bar .r{background:var(--ok);} .lecacc .bar .w{background:var(--bad2);}
+.lecacc .pct{font-size:12px;font-weight:800;}
+.lecacc .meta{font-size:12px;color:var(--muted);}
+.lecacc .sp{flex:1;}
+.seg{display:inline-flex;gap:2px;background:var(--inset);border:1px solid var(--border);border-radius:9px;padding:3px;flex:none;}
+.seg button{color:var(--muted);font-weight:700;font-size:11.5px;padding:5px 12px;border-radius:6px;}
+.seg button:hover{color:var(--txt);}
+.seg button.on{background:var(--accent-solid);color:#fff;font-weight:800;}
+.smallbtn{border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;padding:5px 11px;border-radius:8px;}
+.smallbtn:hover{border-color:var(--accent-solid);color:var(--accent-ink);}
+.smallbtn.danger:hover{border-color:var(--bad);color:var(--bad);}
+.divider{height:1px;background:var(--divider);margin:0 0 20px;}
+.grouphead{display:flex;align-items:center;gap:11px;margin:28px 0 12px;}
+.grouphead:first-child{margin-top:4px;}
+.grouphead .nm{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap;}
+.grouphead .ln{flex:1;height:2px;border-radius:2px;background:var(--accent-track);}
+
+/* ===== question cards ===== */
+.q{border:1px solid var(--border);background:var(--surface);border-radius:14px;box-shadow:var(--sh-card);padding:13px 16px;margin:0 0 10px;}
+.q.missed{border-color:var(--bad);box-shadow:0 0 0 1px rgba(185,28,28,.35);}
+.q .meta{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap;}
+.tpill{font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:20px;text-transform:uppercase;}
+.tpill.P{background:var(--accent-tint);color:var(--accent-ink);}
+.tpill.T{background:var(--amber-tint);color:var(--amber-deep);border:1px solid var(--amber-border);}
+.tpill.L{background:var(--track);color:var(--muted);}
+.q .meta .sp{flex:1;}
+.q .meta .qid{font-size:11px;color:var(--muted);font-weight:700;}
+.q .meta .lec{font-size:11px;color:var(--faint);font-weight:700;}
+.stem{font-size:14.5px;line-height:1.55;margin-bottom:12px;white-space:pre-wrap;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--border);
+  background:var(--surface);border-radius:9px;padding:10px 13px;font-size:13.5px;color:var(--txt);transition:border-color .12s,background .12s;}
+.opt:hover:not(:disabled){border-color:var(--accent-solid);background:var(--accent-tint);}
+.opt .key{width:20px;height:20px;flex:none;border-radius:6px;background:var(--track);color:var(--txt2);
+  font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.opt.correct{border-color:var(--ok);background:var(--ok-tint);} .opt.correct .key{background:var(--ok);color:#fff;}
+.opt.wrong{border-color:var(--bad);background:var(--bad-tint);} .opt.wrong .key{background:var(--bad);color:#fff;}
+.opt:disabled{cursor:default;}
+.opt .tag{margin-left:auto;font-size:11px;font-weight:800;flex:none;padding-left:8px;}
+.opt.correct .tag{color:var(--ok);} .opt.wrong .tag{color:var(--bad);}
+.explain{margin-top:11px;padding:11px 14px;background:var(--inset);border:1px solid var(--border);border-radius:9px;font-size:13px;line-height:1.55;color:var(--txt2);}
+.explain .v{font-weight:800;margin-right:5px;} .explain .v.ok{color:var(--ok);} .explain .v.bad{color:var(--bad);}
+.explain .note{margin-top:9px;padding:8px 11px;border-radius:0 7px 7px 0;background:var(--warn-bg);border-left:3px solid var(--amber-border);color:var(--warn-txt);}
+.explain .note b{color:var(--amber-deep);}
+.qfoot{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);}
+.qfoot .sp{flex:1;}
+.qfoot .t{font-size:11.5px;color:var(--muted);}
+.empty{text-align:center;color:var(--muted);padding:56px 20px;}
+.empty h2{font-size:18px;font-weight:800;color:var(--txt);margin-bottom:6px;}
+
+/* ===== study guide ===== */
+.step{font-size:14px;color:var(--txt2);}
+.step h2{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:var(--txt);margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.step h2 .ln{font-size:11px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:7px;background:var(--accent-solid);color:#fff;}
+.step .lede{color:var(--muted);font-size:13.5px;margin:2px 0 18px;padding-bottom:16px;border-bottom:1px solid var(--divider);}
+.step h3{font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--accent-ink);margin:24px 0 10px;display:flex;align-items:center;gap:10px;}
+.step h3::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--accent-track);}
+.step h3 mark{text-transform:none;letter-spacing:0;font-weight:700;}
+.step h4{font-size:14.5px;font-weight:800;color:var(--txt);margin:18px 0 8px;}
+.step p{margin:0 0 9px;}
+.step ul,.step ol{margin:4px 0 10px 20px;}
+.step li{margin-bottom:5px;}
+.step strong,.step b{color:var(--txt);font-weight:800;}
+.step .small{font-size:12.5px;color:var(--muted);}
+.step mark{background:var(--hl);color:var(--hl-txt);padding:1px 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+.step mark b{color:inherit;}
+.hy{color:var(--accent-solid)!important;font-size:12px;}
+.step .tag{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:none;padding:2px 8px;border-radius:20px;background:var(--track);color:var(--muted);}
+.legend{display:flex;flex-direction:column;gap:5px;background:var(--inset);border:1px solid var(--border);border-radius:9px;padding:11px 14px;margin:4px 0 14px;font-size:13px;}
+.tblwrap{overflow-x:auto;margin:10px 0;}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th,.tbl td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top;}
+.tbl th{background:var(--track);font-weight:800;color:var(--txt);font-size:11px;text-transform:uppercase;letter-spacing:.04em;}
+.tbl tr:nth-child(even) td{background:var(--inset);}
+.callout{background:var(--inset);border:1px solid var(--border);border-left:3px solid var(--accent-solid);border-radius:9px;padding:11px 14px;margin:14px 0;font-size:13.5px;}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-border);border-left-color:var(--amber-border);color:var(--warn-txt);}
+.callout.red{background:var(--bad-tint);border-color:var(--bad);border-left:4px solid var(--bad);}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.flow span{flex:1 1 150px;background:var(--inset);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:13px;}
+.flow.small span{flex:1 1 115px;font-size:12px;}
+.timeline,.trio,.phases{display:grid;gap:8px;margin:10px 0;}
+.timeline{grid-template-columns:repeat(4,minmax(0,1fr));}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr));}
+.phases{grid-template-columns:repeat(4,minmax(0,1fr));}
+.timeline div,.trio div,.ph{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:13px;box-shadow:var(--sh-card);}
+.timeline div{border-top:3px solid var(--accent-solid);}
+.timeline b,.trio>div>b{display:block;font-size:14.5px;color:var(--accent-ink);margin-bottom:2px;}
+.ph h4{margin:0;color:var(--accent-ink);}
+.ph .dur{margin:0 0 6px;font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;}
+.ph ul{margin:0 0 0 16px;font-size:12.8px;}
+.pillars li{font-size:14.5px;}
+.ill{font-size:9.5px;font-weight:800;color:var(--bad);background:var(--bad-tint);border-radius:20px;padding:1px 7px;margin-left:4px;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;}
+.spectrum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0;border:1px solid var(--border);border-radius:11px;overflow:hidden;}
+.spectrum div{padding:10px 13px;font-size:13px;background:var(--inset);}
+.spectrum div:nth-child(2){background:var(--amber-tint);} .spectrum div:nth-child(3){background:var(--bad-tint);}
+.spectrum b{display:block;font-size:11px;letter-spacing:.08em;}
+.spectrum span{display:block;margin:4px 0;}
+.spectrum em{font-size:11px;color:var(--muted);}
+.rr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:12px 0;}
+.rr div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:9px 12px;font-size:12.5px;color:var(--muted);box-shadow:var(--sh-card);}
+.rr b{display:block;color:var(--accent-ink);font-size:15px;font-weight:800;}
+.stepnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--divider);flex-wrap:wrap;}
+.stepnav .r{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{border:1px solid var(--border);color:var(--txt2);font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:10px;background:var(--surface);}
+.btn:hover{border-color:var(--accent-solid);color:var(--accent-ink);}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-solid));color:#fff;border-color:transparent;font-weight:800;box-shadow:var(--sh-btn);}
+.btn.primary:hover{filter:brightness(1.06);color:#fff;}
+.btn.ok{background:var(--ok-tint);border-color:var(--ok);color:var(--ok);}
+.allmode .step{padding-bottom:30px;margin-bottom:30px;border-bottom:2px solid var(--divider);}
+
+/* ===== responsive ===== */
+@media(max-width:1180px){
+  .layout{grid-template-columns:240px minmax(0,1fr);}
+  main{padding:18px 26px 50px;}
+  .hmid{order:5;flex:1 1 100%;}
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:820px){
+  #topbar{gap:8px;padding:10px 12px;}
+  .hexams{order:4;width:100%;overflow-x:auto;flex-wrap:nowrap;}
+  .layout{grid-template-columns:1fr;}
+  .lrail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:12px 10px;}
+  .lrail .modes,.lrail .rlabel:first-child{display:none;}
+  .leclist{flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px;}
+  .leclist .subhead{display:none;}
+  .lecrow{flex:0 0 auto;width:auto;padding:6px 10px;border:1px solid var(--border);border-radius:20px;}
+  .lecrow .mid,.lecrow .pct{display:none;}
+  .lecrow .num{width:auto;font-size:12.5px;color:var(--txt2);}
+  .lecrow.active{border-color:var(--accent-solid);}
+  main{padding:16px 14px 50px;}
+  .trio,.timeline,.spectrum{grid-template-columns:1fr;}
+  .lecacc .bar{width:120px;}
+  .grouphead .nm{white-space:normal;}
+  .grouphead .ln{min-width:20px;}
+}
+@media(max-width:520px){.phases{grid-template-columns:1fr;} .hexam{padding:6px 10px;}}
+@media print{#topbar,.lrail,.stepnav{display:none!important}.layout{display:block}}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <span class="hdot"></span>
+  <span class="hname" id="homeBtn">Human Sexuality</span>
+  <nav class="hexams" id="tabs">
+    <button class="hexam" data-v="guide">Study Guide</button>
+    <button class="hexam" data-v="packet">Packet</button>
+    <button class="hexam" data-v="tq">TQ Questions</button>
+    <button class="hexam" data-v="mix">Mixed</button>
+  </nav>
+  <div class="hmid">
+    <div class="hmeter" id="hmeter"><i class="mok"></i><i class="mbad"></i></div>
+    <span class="hstats" id="hstats"></span>
+  </div>
+  <div class="htools">
+    <button class="htool" id="missedBtn">Missed <span class="n" id="missedN">0</span></button>
+    <button class="htool moon" id="themeBtn" title="Dark mode">☾</button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="lrail">
+    <div class="rlabel">Modes</div>
+    <div class="modes" id="modes"></div>
+    <div class="rlabel" id="lecLabel">Lectures · 12</div>
+    <div class="leclist" id="leclist"></div>
+  </aside>
+  <main>
+    <section id="v-guide">
+      <div id="steps"><!-- STUDY GUIDE: one <section class="step" data-lec="N"> per stop. <mark> = TQ / professor-flagged fact. -->
+<section class="step" data-lec="0" id="g0">
+  <h2>How to use this guide</h2>
+  <p class="lede">Twelve lectures, one walk-through. Each stop gives you the big idea, then the facts that showed up on the TQ slides, the TQ notes, or the professor’s “know this” list.</p>
+  <div class="legend">
+    <span><mark>Highlighted</mark> = flagged as test-questionable (TQ slides, TQ notes, or “he said he’d ask this”)</span>
+    <span><b class="hy">★</b> = also tested in the Question Packet</span>
+  </div>
+  <ol class="howto">
+    <li>Read one stop. Every highlighted line is fair game.</li>
+    <li>Press <b>Quiz this lecture</b> at the bottom. That opens the packet and TQ questions for that lecture.</li>
+    <li>Press <b>Mark done</b> (or Next) and move on. Your progress is saved in this browser.</li>
+    <li>The night before, use <b>Rapid Review</b> (the last stop in the left rail): every number, cutoff and “first step” on one page.</li>
+  </ol>
+  <div class="callout warn"><b>Two packet answers to watch.</b> Packet Q18 says the buttocks tap is “risky”, but the Lecture 12 slide puts non-consensual physical contact under <i>illegal</i>. Packet Q5 prints “hypogonadotropic”, but Klinefelter is <i>hyper</i>gonadotropic. Both are noted on the questions.</div>
+</section>
+
+<section class="step" data-lec="1" id="g1">
+  <h2><span class="ln">L1</span> The Foundation of Human Sexuality</h2>
+  <p class="lede">Sex is determined in four stages, and most exam questions sit on one of them. Learn the stages in order, then hang the anatomy and the syndromes on each one.</p>
+  <h3>Definitions</h3>
+  <ul>
+    <li><mark>Human sexuality = the fundamental drive behind one’s feelings, thoughts and behaviors; the means of biological reproduction and the psychological and sociological representations of ourselves</mark> <b class="hy">★</b></li>
+    <li><b>Sex</b> = biological (chromosomes, internal and external organs). <b>Gender</b> = socially constructed roles and behaviors.</li>
+    <li>WHO sexual health = state of physical, emotional, mental and social well-being in relation to sexuality.</li>
+  </ul>
+  <h3>Anatomy worth knowing</h3>
+  <ul>
+    <li><mark>Clitoris is innervated by the <b>dorsal nerve</b>, a branch of the <b>pudendal nerve</b></mark>. The labia minora form the hood (prepuce) over the shaft.</li>
+    <li><mark>Semen contains fluid from the epididymis, seminal vesicles, prostate and vas deferens</mark>. It nourishes sperm and clots so it clings inside the vagina.</li>
+    <li><mark>Ovulation: the follicle expels the ripened ovum under <b>LH + FSH</b></mark>. The empty follicle (corpus luteum) secretes progesterone.</li>
+    <li><mark>Chlamydia more than twice → loss of normal cervical mucus → sperm can’t penetrate → infertility</mark> (TQ note).</li>
+  </ul>
+  <h3>From fertilization to implantation</h3>
+  <div class="timeline">
+    <div><b>Day 1</b>Zygote. Starts dividing within 24 h.</div>
+    <div><b>Day 4</b>16 cells. Still in the tube.</div>
+    <div><b>Day 5</b>Blastocyst</div>
+    <div><b>Day 7</b>Implants in endometrium <b class="hy">★</b></div>
+  </div>
+  <p class="small">Capacitation, then the acrosome reaction, then fertilization (conception). The ovum carries an X; the sperm carries the X or Y that decides sex.</p>
+  <h3>The four stages of sex determination <mark>(know the order)</mark></h3>
+  <div class="flow"><span>1 Chromosomal</span><span>2 Gonadal</span><span>3 Phenotypic (genitalia)</span><span>4 Secondary characteristics</span></div>
+  <h4>1 · Chromosomal</h4>
+  <ul>
+    <li><mark>The 23rd pair determines sex</mark>. Genetic sex depends on whether a <b>Y</b> is present.</li>
+    <li>Aneuploidy = abnormal chromosome number. <mark>Monosomy example: <b>Turner (45,X0)</b>: short stature, webbed neck, low hairline, shield chest/no breasts, abnormal carrying angle, streak ovaries</mark> <b class="hy">★</b>. The most common trisomy is Down syndrome (21).</li>
+    <li><mark><b>Klinefelter 47,XXY</b>: male organs with female characteristics. No link to criminality.</mark> It is <b>hypergonadotropic</b> (primary) hypogonadism <b class="hy">★</b>.</li>
+    <li>70% of first-trimester spontaneous abortions are chromosomal. Smoking, benzene and insecticides increase the risk of aneuploidy.</li>
+  </ul>
+  <h4>2 · Gonadal</h4>
+  <ul>
+    <li><mark><b>SRY</b> gene on Y → makes <b>TDF</b> → testes</mark> <b class="hy">★</b>. The X carries genes for normal ovarian function.</li>
+    <li><mark>Week 7 = organogenesis; gonads begin to differentiate</mark>. Testes form at 7–8 wk, ovaries at 13–14 wk. External sex is evident by <b>week 12</b>.</li>
+    <li>Renal stages: pronephric → <mark>mesonephric (its ducts remain as the <b>Wolffian</b> ducts)</mark> → metanephric. The paramesonephric ducts become the <b>Müllerian</b> ducts.</li>
+    <li><mark>Oocytes: 5–7 million at 20 wk → <b>1–2 million at birth</b> (atresia starts before birth) → much lower by age 40. Meiosis is arrested in <b>prophase of meiosis I</b> until puberty.</mark> You are born with all your eggs.</li>
+    <li>In Turner syndrome, excessively rapid atresia causes the streak gonads.</li>
+    <li><mark>Maternal diabetes → hyperglycemia impairs neural tube closure → open NTD</mark> (TQ note).</li>
+  </ul>
+  <table class="tbl">
+    <tr><th></th><th>Male</th><th>Female</th></tr>
+    <tr><td>Key signal</td><td><mark>Testes secrete <b>MIS</b> → Müllerian ducts degenerate</mark></td><td>No MIS → Wolffian ducts degenerate</td></tr>
+    <tr><td>Wolffian (mesonephric)</td><td><mark>Epididymis, vas deferens, ejaculatory duct</mark></td><td>Degenerates</td></tr>
+    <tr><td>Müllerian (paramesonephric)</td><td>Degenerates</td><td><mark>Fallopian tubes, uterus, upper vagina</mark></td></tr>
+    <tr><td>Genital tubercle</td><td><mark>Glans penis</mark></td><td><mark>Clitoris</mark></td></tr>
+    <tr><td>Urethral folds</td><td><mark>Shaft of penis</mark></td><td><mark>Labia minora</mark></td></tr>
+    <tr><td>Genital swellings</td><td><mark>Scrotum</mark></td><td><mark>Labia majora</mark></td></tr>
+  </table>
+  <p class="small">Slide quirk: it says Sertoli cells make the testosterone that supports the Wolffian ducts. In physiology, Leydig cells make testosterone and Sertoli cells make MIS. If it’s asked, answer from the slide’s pairing: “MIS from testes, testosterone supports Wolffian.”</p>
+  <h4>3 · Phenotypic: the two big DSD (intersex) syndromes</h4>
+  <table class="tbl">
+    <tr><th>Androgen insensitivity (AIS)</th><th>Congenital adrenal hyperplasia (CAH)</th></tr>
+    <tr><td><mark>Genetic <b>male (XY)</b>, normal testosterone, but tissues can’t respond</mark></td><td><mark>Genetic <b>female</b>; excess androgens → male-appearing genitals / clitoromegaly</mark></td></tr>
+    <tr><td><mark>Female appearance, <b>no uterus</b>, <b>undescended testes</b> that must be removed (carcinogenic)</mark>. Often tall and thin.</td><td><mark><b>Classic salt-wasting</b>: 21-OH deficiency, low cortisol and aldosterone → ↑K, ↓Na</mark><br><mark><b>Simple virilizing</b>: ↓cortisol, <i>normal</i> aldosterone, ↑androgens</mark></td></tr>
+    <tr><td>Formerly “testicular feminization”</td><td>Autosomal recessive; infertility common. 21-OH → ↑17-OH-progesterone; 11β → ↑11-deoxycorticosterone; 3β-HSD → ↑17-OH-pregnenolone/DHEA</td></tr>
+  </table>
+  <p class="small">A female exposed to androgens at 9–14 weeks gets fused labia or clitoromegaly.</p>
+  <h4>4 · Secondary characteristics</h4>
+  <ul>
+    <li><mark>Thelarche 9–13 y</mark> · <mark>Menarche 11–15.5 y</mark>. Estrogen grows the internal structures; ovulatory cycles start shortly after menarche.</li>
+    <li><mark><b>Delayed puberty</b>: more than 5 years between thelarche and menarche</mark>; no breast growth by 12; no menarche by 15; no testicular enlargement by 14; no adrenarche by 15.</li>
+    <li>Boys: testosterone at bone age 12 → testes and scrotum by 13.5 → adrenarche → penis, prostate and seminal vesicles by 14.5. Estrone is the main male estrogen, from peripheral conversion of androgens.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="2" id="g2">
+  <h2><span class="ln">L2</span> Expressions of Sexuality</h2>
+  <p class="lede">Dr. Wallace said her slide objectives, not the syllabus, are what you’re held to. There are few TQ bullets here, so this stop follows those objectives.</p>
+  <h3>Positive effects of sexual contact <span class="tag">objective 1</span></h3>
+  <table class="tbl">
+    <tr><th>Condition</th><th>Effect</th></tr>
+    <tr><td>Pain tolerance</td><td>↑ immediately after genital stimulation in women; 60% had less migraine pain with sex; orgasm ↓ menstrual pain</td></tr>
+    <tr><td>Cardiovascular</td><td>Even affectionate touch → cardiovascular relaxation</td></tr>
+    <tr><td>Muscle spasm</td><td>Vibration/orgasm in MS → ↓ spasm for several hours</td></tr>
+    <tr><td>Immunity</td><td>1–2×/week → <b>~30% higher IgA</b> (not consistent at 3–4×/week); men post-masturbation → transient ↑ leukocytes</td></tr>
+    <tr><td>Allergy</td><td>Kissing → ↓ IgE → fewer allergic symptoms</td></tr>
+    <tr><td>Cognitive control</td><td>↑ after orgasm</td></tr>
+  </table>
+  <h3>Why: three hormones after orgasm <span class="tag">objective 2</span></h3>
+  <div class="trio">
+    <div><b>↑ Oxytocin</b>Hypothalamic. Sedating, ↑ trust, ↓ stress/depression/anxiety, ↓ inflammation, pair bonding.</div>
+    <div><b>↑ Prolactin</b>Pituitary. Sign of satisfaction; <b>inhibits dopamine → ↓ arousal</b>. Too much → infertility, ↓ desire, ED.</div>
+    <div><b>↓ Cortisol</b>Falls during arousal, massage and stroking of skin. Chronically high cortisol harms health.</div>
+  </div>
+  <h3>Sexual expression <span class="tag">objectives 3–5</span></h3>
+  <ul>
+    <li><b>Factors that influence it:</b> upbringing, beliefs, personal values, culture, personal identity (plus age, religion, past trauma, psychological factors).</li>
+    <li><b>Ethical elements:</b> consent (voluntary, mutual), freedom from coercion, safety, authenticity, communication, respect, privacy.</li>
+    <li><b>Eight dimensions:</b> aesthetical · emotional · verbal · physical · behavioral · personal presentation · chosen lifestyle (monogamy / non-monogamy / celibacy) · identity.</li>
+    <li>Healthy expression is linked to better emotional, mental and physical health: ↓ stress, ↑ self-esteem.</li>
+  </ul>
+  <h3>Terms <span class="tag">objective 6</span></h3>
+  <table class="tbl">
+    <tr><td><b>Sex</b></td><td><mark>Biologic: genetics, anatomy, hormones (male / female / intersex)</mark></td></tr>
+    <tr><td><b>Gender</b></td><td>A spectrum; how a person perceives and names themselves</td></tr>
+    <tr><td><b>Cisgender</b></td><td>Identity matches the sex assigned at birth</td></tr>
+    <tr><td><b>Gender identity / expression</b></td><td>Identity is internal; expression is external (behavior, clothing, hair, voice)</td></tr>
+    <tr><td><b>Transgender</b></td><td>Umbrella term; does <b>not</b> imply any orientation</td></tr>
+    <tr><td><b>Gender dysphoria</b></td><td>Clinically significant distress when assigned sex ≠ identity</td></tr>
+    <tr><td><b>Sexual orientation</b></td><td>Who you’re attracted to; independent of gender identity</td></tr>
+    <tr><td><b>Sexual fluidity</b></td><td>Orientation can change at any point in life</td></tr>
+  </table>
+  <p class="small">Glossary terms are “not for memorization”, but the packet tested <b>sapiosexual = attracted to intelligence</b> <b class="hy">★</b>. Also worth knowing: asexual (~1%), pansexual, demisexual (attraction needs an emotional bond; fraysexual is the opposite), cupiosexual (no attraction but wants a sexual relationship).</p>
+</section>
+
+<section class="step" data-lec="3" id="g3">
+  <h2><span class="ln">L3</span> The Human Sexual Response</h2>
+  <p class="lede">Four researchers, four models. Know who said what, then the body changes in each Masters &amp; Johnson phase. Those changes are the most heavily tested material in the course.</p>
+  <h3>The researchers</h3>
+  <table class="tbl">
+    <tr><th>Who</th><th>Key point</th></tr>
+    <tr><td><b>Kinsey</b> (interviews, &gt;18,000 people)</td><td><mark>Kinsey Scale <b>0–6</b>: 0 = exclusively heterosexual, 6 = exclusively homosexual</mark>. <mark>Men and women are more alike in response than thought</mark>; shaped by social and cultural forces.</td></tr>
+    <tr><td><b>Masters &amp; Johnson</b> (1966, lab observation)</td><td><mark>Sexuality is a healthy human trait and intimacy a socially acceptable goal. <b>Linear</b> model.</mark> <mark>Women can have multiple orgasms.</mark> Desire persists into old age.</td></tr>
+    <tr><td><b>Whipple &amp; Brash-McGreer</b> (1997)</td><td><b>Circular</b> female model: <b>s</b>eduction (desire) → <b>s</b>ensations (excitement) → <b>s</b>urrender (orgasm) → <b>r</b>eflection (resolution). Satisfaction feeds the next encounter.</td></tr>
+    <tr><td><b>Basson</b> (2005)</td><td><b>Non-linear</b>; <mark>includes the need for intimacy; desire reactive or spontaneous; orgasm not necessary for satisfaction; goal = personal satisfaction</mark> <b class="hy">★</b>. Applies to men too.</td></tr>
+  </table>
+  <p class="small">Criticisms of M&amp;J: entirely linear, assumes men = women, ignores desire/emotion/satisfaction, overemphasizes intercourse and orgasm.</p>
+  <h3>The four phases <mark>(know the changes and their timing)</mark></h3>
+  <div class="phases">
+    <div class="ph"><h4>Excitement</h4><p class="dur">minutes to hours</p><ul><li>Myotonia, ↑HR, ↑RR, flushed skin</li><li>Breasts fuller, nipples erect</li><li>↑ genital blood flow, vaginal walls swell, <b>lubrication</b></li><li><mark><b>Penile erection = first sign</b></mark></li><li><mark>Scrotum tightens, spermatic cord shortens, testes <b>elevate</b></mark></li></ul></div>
+    <div class="ph"><h4>Plateau</h4><p class="dur">to the brink of orgasm</p><ul><li><mark>Clitoris engorged and <b>retracts under the hood</b></mark></li><li><mark>Cervix and uterus pull up</mark>; inner 2/3 of vagina expands and uterus tilts forward = <b>orgasmic platform</b>; outer 1/3 narrows</li><li><mark>Testes <b>withdrawn into the scrotum</b></mark> <b class="hy">★</b></li><li>Sex flush; HR/BP/RR keep rising; face, hand and foot spasms</li></ul></div>
+    <div class="ph"><h4>Orgasmic</h4><p class="dur">shortest: seconds</p><ul><li><mark><b>Shortest phase</b></mark>; involuntary contractions</li><li>BP/HR/RR at their peak</li><li><mark>Vaginal muscles contract; uterus and urethra/base of penis contract rhythmically → ejaculation</mark></li></ul></div>
+    <div class="ph"><h4>Resolution</h4><p class="dur">return to baseline</p><ul><li><mark><b>General sense of well-being</b> (he said he’d ask this)</mark>, intimacy, fatigue</li><li>Women can return to orgasm (multiple orgasms); <mark>men have a <b>refractory period</b></mark> that lengthens with age <b class="hy">★</b></li><li>Not always preceded by orgasm</li></ul></div>
+  </div>
+  <div class="callout"><mark><b>Phases all women experience: excitement, plateau, resolution. Orgasm is NOT required.</b></mark> On the M&amp;J graph, female A has multiple orgasms, B plateaus with no orgasm, and C goes excitement → orgasm → resolution. Orgasm ≠ satisfaction.</div>
+</section>
+
+<section class="step" data-lec="4" id="g4">
+  <h2><span class="ln">L4</span> Gender Roles &amp; the Full Gender Spectrum</h2>
+  <p class="lede">A short lecture with a dense TQ list: two theories, the non-binary terms, and the five pillars word for word.</p>
+  <table class="tbl">
+    <tr><th>Social Learning Theory</th><th>Gender Schema Theory</th></tr>
+    <tr><td><mark>Gender behavior is learned by observation and imitation through <b>reward and punishment</b></mark></td><td><mark>Individuals learn a cultural <b>“recipe”</b> of how to behave: a cognitive framework (schema)</mark>. Socializing agents: educators, peers, TV, books, religion, <mark><b>PARENTS</b> (greatest influence)</mark> <b class="hy">★</b>. Sandra Bem, 1981.</td></tr>
+  </table>
+  <ul>
+    <li><mark><b>Gender identity</b> = sense of self</mark> (influenced by biology, culture, environment). <mark><b>Gender role</b> = how you’re expected to act in society.</mark></li>
+    <li><mark><b>Cis</b> = identity matches sex assigned at birth; <b>trans</b> = it doesn’t.</mark> Gender is a social construct <b class="hy">★</b>.</li>
+    <li><mark><b>Non-binary</b>: <b>agender</b> (no gender), gender fluid (not fixed), genderqueer (neither, both, or a combination)</mark></li>
+    <li>Pronouns: asking is more polite than guessing; singular “they” is fine; Mx. is the neutral title. <b>Never “it” or “he-she.”</b></li>
+  </ul>
+  <h3><mark>The 5 Pillars of Allyship</mark> (Dreizler)</h3>
+  <ol class="pillars">
+    <li>Allyship is <b>not about you</b></li>
+    <li><b>Listening</b> is the foundation</li>
+    <li><b>Talk about</b> the problem</li>
+    <li>It is <b>not a zero-sum game</b></li>
+    <li><b>Talk is cheap; action is investment</b></li>
+  </ol>
+  <p><mark>Advancing allyship in healthcare: <b>educate yourself and be willing to learn</b></mark>; confront your biases; respect names and pronouns; correct misused pronouns; never “out” anyone; ask need-to-know, not want-to-know, questions.</p>
+</section>
+
+<section class="step" data-lec="5" id="g5">
+  <h2><span class="ln">L5</span> Universal Healthcare: Caring for the LGBTQIA+ Community</h2>
+  <p class="lede">Barriers, documentation and screening.</p>
+  <ul>
+    <li><mark>LGBTQ+ individuals are <b>medically vulnerable</b>: derogatory interactions, fear of discrimination, <b>having to educate a provider</b> on gender/sexuality</mark></li>
+    <li><mark><b>Transgender</b> patients face the most barriers</mark> <b class="hy">★</b>: no insurance coverage for mental health, hormones or surgery <b class="hy">★</b></li>
+    <li><mark><b>54%</b> of transgender youth attempted suicide</mark> · 21% self-mutilation · &gt;50% got hormones illegally · 28% postponed care · 19% refused care outright</li>
+    <li><mark>Accurately document <b>current gender identity AND sex assigned at birth</b></mark> (the ED case)</li>
+    <li><mark>Forms should be inclusive</mark>: gender identity, orientation, sex at birth, pronouns, and a write-in option. Avoid <mark>pejorative terms</mark>.</li>
+  </ul>
+  <h3>Screening</h3>
+  <table class="tbl">
+    <tr><th>Everyone (as anatomy dictates)</th><th>MSM adds</th><th>WSW adds</th></tr>
+    <tr><td>Cervical and/or <mark><b>anal Pap (HPV)</b></mark> <b class="hy">★</b>, contraception/safe sex, PrEP discussion, Gardasil and Hep vaccines, depression/anxiety</td><td>Prostate; anal Pap, GC/CT, Hep B, HIV; PrEP; EtOH via <b>CAGE</b></td><td>Breast cancer, <b>osteoporosis</b>, contraceptive counseling; screen high-risk women before an IUD; implants, DMPA and IUDs don’t interfere with ARVs</td></tr>
+  </table>
+  <div class="callout"><b>Packet-only items:</b> the <b>5 Ps of sexual history</b> are Partners, Practices, Protection from STIs, Past STIs, <b>Prevention of pregnancy</b> <b class="hy">★</b>. PrEP is for real ongoing risk, so a monogamous patient with an HIV-negative partner and consistent condom use does <b>not</b> need it <b class="hy">★</b>.</div>
+</section>
+
+<section class="step" data-lec="6" id="g6">
+  <h2><span class="ln">L6</span> Transgender Care</h2>
+  <p class="lede">Terms, the DSM-5 rule, how hormones are managed, and how to talk to patients.</p>
+  <ul>
+    <li><mark>Transgender is an <b>adjective</b>, not a noun.</mark> <mark>Trans female = <b>AMAB</b></mark> (transfeminine, MTF); trans male = AFAB (FTM) <b class="hy">★</b>.</li>
+    <li>Gender expression is external; gender identity is your internal sense.</li>
+    <li><mark><b>Gender dysphoria</b> = a sense of alienation from one’s assigned gender; a strong sense of being another gender despite how others perceive you</mark> <b class="hy">★</b></li>
+    <li><mark><b>DSM-5</b>: marked incongruence for <b>≥6 months</b> with <b>≥2</b> of: discord with sex characteristics; desire to change them; desire to be another gender; desire to be treated as another gender</mark></li>
+    <li><mark>“Gender identity disorder” (DSM-IV) became “gender dysphoria” (DSM-5)</mark>. The distress is largely what society makes them feel. Not all trans people have dysphoria; ICD-11 de-lists it.</li>
+    <li><b>WPATH order:</b> <b>mental health provider</b> → hormones → real-life experience → surgery <b class="hy">★</b></li>
+  </ul>
+  <table class="tbl">
+    <tr><th>Masculinizing (testosterone)</th><th>Feminizing (estradiol + spironolactone)</th></tr>
+    <tr><td><mark><b>Contraception still required</b></mark>. Combined hormonal methods are OK; use barrier methods for STIs.<br><mark>Testosterone <b>prevents bone demineralization</b>. Check lipids every 3 months (↓HDL, ↑TG).</mark><br>Target 320–1,000 ng/dL. <b>Absolute CI</b>: pregnancy, unstable CAD, polycythemia (Hct &gt;55%).<br>Spotting → progesterone; vaginal atrophy → lubricants.</td>
+        <td>17-β estradiol preferred; <b>ethinyl estradiol ↑ VTE, not indicated</b>; transdermal if risk factors.<br><mark><b>Spironolactone</b> (most common anti-androgen) → <b>testicular regression</b></mark>. Check K⁺ and Cr every 3 months in year one.<br><mark>Breast cancer screening after <b>5 years</b> of hormones or age &gt;50</mark>.<br><mark>Voice may not change → <b>vocal coaching</b></mark>.<br>Risks: VTE, ↑TG, gallbladder and liver disease. No absolute CI.</td></tr>
+  </table>
+  <h3>Talking with patients</h3>
+  <ul>
+    <li><mark><b>Misgendering</b> (wrong pronouns, intentional or accidental) → a <b>prompt and succinct</b> apology</mark>. A long apology makes it about you.</li>
+    <li>Don’t assume pronouns and avoid asking directly. <b>Introduce yourself with your own pronouns</b> and use intake forms.</li>
+    <li><mark><b>Deadnaming</b> = using the name from before transition</mark>. Never ask for a “real name.”</li>
+    <li><mark>Coming out as trans differs from coming out as LGB: after transition, living as one’s authentic self IS their truth, so disclosing can feel disempowering.</mark></li>
+    <li><mark>Be patient with a person who is questioning or exploring their gender identity.</mark></li>
+  </ul>
+  <p class="small">Surgery: metoidioplasty, phalloplasty, hysterectomy, oophorectomy and vaginectomy for trans men (chest reconstruction is the most popular). Vaginoplasty for trans women needs dilation; complications are stenosis and fistula. Robert Eads died of ovarian cancer after more than 12 doctors refused to treat him.</p>
+</section>
+
+<section class="step" data-lec="7" id="g7">
+  <h2><span class="ln">L7</span> Sexual Dysfunction in Females</h2>
+  <p class="lede">FSD = persistent inability to attain or maintain adequate lubrication or swelling, <b>with personal distress</b>. It has four families: desire, arousal, orgasm, pain.</p>
+  <table class="tbl">
+    <tr><th>Disorder</th><th>Definition</th><th>Treatment / pearl</th></tr>
+    <tr><td><mark><b>HSDD</b> (most common, ~85%)</mark></td><td><mark>Persistent lack of sexual thoughts or interest causing <b>personal distress</b></mark></td><td><mark><b>Addyi (flibanserin)</b>: FDA-approved for <b>premenopausal</b> acquired, generalized HSDD</mark> <b class="hy">★</b>. Scheduled relations (desire may follow).</td></tr>
+    <tr><td>Sexual aversion</td><td>Phobic aversion to sexual contact with a partner</td><td></td></tr>
+    <tr><td><mark><b>Arousal disorder</b></mark></td><td><mark>Desire is present but she can’t attain or maintain excitement: ↓ genital sensitivity, inadequate swelling, poor lubrication</mark></td><td><mark><b>EROS-CTD</b> clitoral device → ↑ blood flow</mark></td></tr>
+    <tr><td><mark><b>Orgasmic disorder</b></mark></td><td>Delay in or absence of orgasm despite adequate arousal</td><td></td></tr>
+    <tr><td><mark><b>Dyspareunia</b></mark></td><td>Pain with intercourse</td><td>If hypoestrogenic → estrogen</td></tr>
+    <tr><td><mark><b>Vaginismus</b></mark></td><td><mark>Involuntary spasm that interferes with penetration</mark></td><td><mark><b>Myofascial release</b></mark> (posterior fourchette)</td></tr>
+    <tr><td><mark>Noncoital pain</mark></td><td>Genital pain from noncoital stimulation (e.g., scars)</td><td></td></tr>
+  </table>
+  <ul>
+    <li><mark><b>Hypoestrogenism</b> (menopause): <b>shortens the vagina</b>, loss of elasticity, thin dry epithelium, ↑pH, ↓ secretions → pain → <b>estrogen cream</b></mark></li>
+    <li><mark><b>SSRIs</b> can cause <i>any</i> FSD → switch to <b>bupropion HCl</b> (↑ libido)</mark> <b class="hy">★</b></li>
+    <li>FDA gold standard for measuring function: <b>“satisfying sexual events.”</b> Female function is a circular pathway.</li>
+    <li>NHSLS: <b>43% of women vs 31% of men</b> have sexual dysfunction. Women emphasize emotional intimacy, men physical.</li>
+    <li>Sexuality is a measure of overall health at every age. Women spend about a third of life after menopause. Testosterone at 40 is half of what it was at 20; bilateral oophorectomy drops it sharply.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="8" id="g8">
+  <h2><span class="ln">L8</span> Sexual Dysfunction in Males</h2>
+  <p class="lede">Three conditions to master: pelvic congestion, premature ejaculation, delayed ejaculation. Then the libido tables.</p>
+  <h3><mark>Male pelvic congestion syndrome</mark> (“blue balls”)</h3>
+  <ul>
+    <li>Healthy <b>adolescent</b> with unrelieved arousal → venous dilation → congestion → ↑ pressure. Predisposed by coitus interruptus, prolonged abstinence, heavy petting without orgasm.</li>
+    <li><mark>Looks like a UTI (testicular ache, low back and suprapubic pressure, frequency, slight dysuria, scant discharge, hematospermia) but <b>urinalysis and seminal fluid are negative for bacteria</b></mark>. Prostate tender and enlarged.</li>
+    <li><mark><b>Immediate relief: lift a heavy object (car, desk) for 3–4 s</b> → relief in 15–30 s by shunting splanchnic blood to skeletal muscle</mark> <b class="hy">★</b>. Long term: restructure habits.</li>
+  </ul>
+  <h3>Ejaculation latency</h3>
+  <div class="timeline"><div><b>&lt;1 min</b>Premature</div><div><b>5–10 min</b>Normal</div><div><b>30–50 min</b>Delayed (great effort)</div><div><b>&gt;4 h erection</b>Priapism <b class="hy">★</b></div></div>
+  <table class="tbl">
+    <tr><th>Premature ejaculation</th><th>Delayed ejaculation</th></tr>
+    <tr><td><b>Most common</b> male sexual dysfunction (the TQ notes call it 2nd); heavily tied to anxiety.<br><mark>Cause: <b>90–95% psychologic</b></mark>; also hormonal (oxytocin, TSH, LH, prolactin, serotonin), prostatitis, MS.<br><mark>Consistent history: <b>“hurry up”</b> early sex</mark> (back seat, parents’ home, prostitute); withdrawal.<br><mark>It’s a problem <b>when the couple decides</b> it is</mark>. APA: 1-min cutoff + distress.<br><mark>Don’t focus on symptoms; reduce fear of failure, of partner, of judgment.</mark><br><mark><b>Sensate focus / start-stop</b>: squeeze below the coronal ridge 3–4 s, 2–3 months, ~100% success</mark> <b class="hy">★</b><br><mark><b>No FDA-approved drug</b>. SSRIs delay ejaculation (Paxil most used); dapoxetine was built for PE.</mark> Also EMLA, climax-control condoms, masturbation 1–2 h before.</td>
+        <td>Rare (1–4%). Also called ejaculatory overcontrol or anejaculation.<br>Physiologic: <b>diabetes, Parkinson’s</b>, nervous system disease.<br><mark>Drug: <b>SSRIs</b> (the most common drug cause)</mark>.<br><mark><b>95% psychologic</b></mark>: he sees his partner as a <b>threat to his manliness</b>.<br>Treatment: counseling plus start/stop, making the partner a source of pleasure. ~100% success.</td></tr>
+  </table>
+  <ul>
+    <li><b>Inhibited sexual desire syndrome</b> (~20%): hard-driving young professionals. Rule out organic causes; no glib reassurance; get away from work together.</li>
+    <li><b>Conditions that lower libido</b>: Addison’s, Cushing’s, Klinefelter, alcoholism, cirrhosis, CHF, CKD, hemochromatosis, <b>hypothyroidism</b> <b class="hy">★</b>, hypopituitarism, pituitary tumor, Parkinson’s, TB. <b>Drugs</b>: SSRIs, spironolactone, propranolol, marijuana, alcohol, antihistamines.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="9" id="g9">
+  <h2><span class="ln">L9</span> Paraphilic Disorders</h2>
+  <p class="lede">Paraphilia means “next to love.” The rule that ties the lecture together: <mark>interest becomes a <b>disorder</b> only with <b>personal distress or an inability to function</b></mark> <b class="hy">★</b>, or when it involves another person’s harm or inability to consent. Most need <b>≥6 months</b>.</p>
+  <table class="tbl">
+    <tr><th>Disorder</th><th>Must-know</th><th>Treatment</th></tr>
+    <tr><td>Voyeuristic <span class="ill">illegal</span></td><td><mark><b>Voyeurism is the most common law-breaking sexual behavior</b></mark> <b class="hy">★</b>. Onset in adolescence. Mentally healthier overall (less alcohol and drugs, higher SES).</td><td>SSRIs + psychotherapy</td></tr>
+    <tr><td>Exhibitionistic <span class="ill">illegal</span></td><td><b>One of the highest recidivism rates</b>; 20–50% re-arrested. Extreme shyness in adolescence; most are married.</td><td>SSRIs, anti-androgens; limit alcohol, drugs, internet</td></tr>
+    <tr><td>Frotteuristic <span class="ill">illegal</span></td><td><mark><b>≥6 months</b> of urges + touching on <b>≥3 occasions</b></mark>. Can be diagnosed <b>without acting</b> if the urges cause distress <b class="hy">★</b>.</td><td><b>Medroxyprogesterone, cyproterone</b> <b class="hy">★</b>, SSRIs, antipsychotics</td></tr>
+    <tr><td>Pedophilic <span class="ill">illegal</span></td><td><mark>Age <b>&gt;16</b> and <b>≥5 years older</b> than a prepubescent child</mark>. Onset at puberty. Having the attraction is not illegal; acting on it is.</td><td><mark><b>No treatment</b></mark>; not amenable to psychotherapy. SVP laws in &gt;20 states.</td></tr>
+    <tr><td>Sexual masochism</td><td><mark>Higher in <b>lesbian and bisexual women</b></mark>. Mean onset 19.3. A dominatrix is not necessarily a sadist.</td><td>SSRIs, anti-androgens; treats symptoms only</td></tr>
+    <tr><td>Sexual sadism</td><td>Aroused by the injury itself; others who commit sadistic acts are aroused by resistance</td><td>Medroxyprogesterone, cyproterone <b class="hy">★</b></td></tr>
+    <tr><td>Fetishistic</td><td>Non-living objects or non-genital body parts; displacement theory</td><td>Anti-androgens (<b>not SSRIs</b>); no therapies for women</td></tr>
+    <tr><td>Transvestic</td><td>Rare; almost exclusively males</td><td>Antidepressants + anti-androgens</td></tr>
+  </table>
+  <ul>
+    <li><mark><b>Full remission</b> = no urges, or urges not acted on, for <b>5 years</b></mark></li>
+    <li><b>BDSM</b> = consensual, no guilt or shame; not in DSM-5. <b>ICD-11 (2018)</b> removed sadomasochism, fetishism and transvestic fetishism.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="10" id="g10">
+  <h2><span class="ln">L10</span> Sexual Violence &amp; Trauma-Informed Care</h2>
+  <p class="lede">The student notes sum it up: know strangulation, SANE and trauma-informed care, and be a compassionate human being.</p>
+  <ul>
+    <li><mark>Know the terms.</mark> <mark><b>Domestic violence</b> includes a current or former spouse or partner, someone who shares a child, or <b>someone cohabiting</b> as a partner</mark>. Dating violence = a romantic or intimate relationship. Intimidation includes stalking.</li>
+    <li>Myths and facts: <b>80%</b> of rapes are by someone the victim knows; false reports are 2–10%; reactions vary; trauma changes how memories are stored.</li>
+    <li>1 in 6 women and 1 in 13 men. <mark><b>Higher in LGBTQ+</b></mark>: 61% of bisexual women, 47% of transgender people.</li>
+    <li>Physical effects: <b>GI (nausea, vomiting, abdominal pain)</b> <b class="hy">★</b>, cardiopulmonary, genital. Emotional effects: fear, PTSD, depression. Long-term: ↑ asthma 60%, heart disease 70%, stroke 80%.</li>
+    <li>Perpetrators are controlling; victims have limits placed on daily activities.</li>
+  </ul>
+  <div class="callout red"><mark><b>Strangulation = the most lethal form of DV</b></mark>. It can kill in minutes with no visible injury. <mark>Signs: <b>petechial hemorrhage</b>, hoarseness, sore throat, loss of control of bodily functions</mark>. <b>33 lb psi closes the trachea</b> <b class="hy">★</b>; <b>5–6 lb psi occludes the carotids</b>; ~10% of US violent deaths. In Florida it’s felony battery.</div>
+  <h3>With the patient</h3>
+  <ul>
+    <li><mark><b>Trauma-informed care</b></mark> = holistic, considers the patient’s life; “what happened to you?”; avoid re-traumatization.</li>
+    <li><mark>Explain your role, <b>avoid victim blaming</b>, and <b>always ask permission before touching</b></mark>; don’t hurry; give information, resources and follow-up.</li>
+  </ul>
+  <h3><mark>SANE program</mark> (know the steps)</h3>
+  <p><mark>Specially trained medical professionals doing exams that are sensitive to victims and promote offender accountability</mark>. Key issues: <b>informed consent and confidentiality</b>, victim-centered care, a coordinated community approach, reporting, <b>payment under VAWA</b> (no charge to the patient).</p>
+  <div class="flow small"><span>Triage</span><span>History</span><span>Head-to-toe + internal exams, samples</span><span>Drug/alcohol and STI tests</span><span>Documentation, photos, clothing</span><span>Pregnancy care</span><span>Discharge and follow-up</span><span>Court</span></div>
+  <p class="small">“The person is your patient; the body is a crime scene.” In Tampa, 211 connects to services (per the student notes).</p>
+</section>
+
+<section class="step" data-lec="11" id="g11">
+  <h2><span class="ln">L11</span> Human Trafficking</h2>
+  <p class="lede">Trafficking = exploitation through <b>force, fraud or coercion</b> <b class="hy">★</b> for sex or labor. Your job is to recognize it and build trust, not to rescue.</p>
+  <ul>
+    <li><mark><b>Intimidation is the main tool</b>, with <b>debt bondage</b> and other manipulation</mark>. Methods: <b>isolation</b>, <b>control</b> (documents, money, debt), <mark><b>intimidation/threat</b> (violence to victim or family, shaming, threats of prison or deportation)</mark>.</li>
+    <li><mark>Risk factor: <b>extreme poverty</b></mark>; also minimal education, history of abuse, disability, marginalized groups.</li>
+    <li><mark><b>Most common clue</b>: a person who seems to be <b>in control of the victim and the situation</b>; they complete the paperwork and speak for the patient</mark> <b class="hy">★</b>. Also cash or no insurance, no ID, few possessions, flat affect.</li>
+    <li><mark><b>Build rapport</b>; <b>attempt to interview the patient alone</b></mark>; use a professional interpreter. Don’t call police on the first visit; create a safe space she can return to alone.</li>
+    <li><mark><b>Trauma-informed</b>, resilience-oriented, human rights-focused, culturally sensitive</mark>. The victim needs to be respected and informed. That’s principle 1 of 4 (then colleagues, advocates, self-education).</li>
+    <li><b>Legal</b>: <mark>don’t report a <b>competent adult</b> without consent</mark>; don’t involve police or social services without informed consent. Minors and disabled patients → mandatory reporting in most states. Hotline 1-888-373-7888.</li>
+    <li>Victim (legal term) vs <b>survivor</b> (strength to heal) <b class="hy">★</b>. Federal crime since <b>2000 (TVPA)</b>. 88% saw a provider while trafficked, 63% of them in the ER. Labor ≈ 80%. Most cases are in CA, TX and FL.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="12" id="g12">
+  <h2><span class="ln">L12</span> Gender Equality: Law, Policy &amp; Your Role</h2>
+  <p class="lede">Match each law to its domain, know the misconduct spectrum and the abuse cycle, and know the two Florida laws.</p>
+  <table class="tbl">
+    <tr><th>Law</th><th>What it does</th></tr>
+    <tr><td><mark><b>14th Amendment</b> (1868)</mark></td><td><mark>Equal protection to all persons</mark> <b class="hy">★</b></td></tr>
+    <tr><td><mark><b>19th Amendment</b> (1920)</mark></td><td><mark>Bars denial of voting rights on account of sex</mark></td></tr>
+    <tr><td><mark><b>Title IX</b></mark></td><td><mark>School</mark> (federally funded education)</td></tr>
+    <tr><td><mark><b>Title VII</b></mark></td><td><mark>Employment</mark> (race, color, religion, sex, national origin)</td></tr>
+    <tr><td><mark><b>VAWA</b></mark> (1994; reauthorized 2000/05/13/22)</td><td><mark>Increases access to services, protection and justice for victims of sexual violence</mark>; SANE training; rape-kit backlog</td></tr>
+    <tr><td>Bostock v. Clayton (2020)</td><td>Employees protected on orientation and gender identity</td></tr>
+    <tr><td><mark>FL SB 254 (2023)</mark></td><td><mark>Prohibits sex-reassignment prescriptions and procedures for minors, affects prescribing to adults, no state funds</mark></td></tr>
+    <tr><td><mark>FL SB 1580 (2023)</mark></td><td><mark>Medical conscience: providers may refuse service on moral, ethical or religious grounds</mark></td></tr>
+    <tr><td>FL abortion consent</td><td>Minor needs notarized parental consent unless: emergency, judicial bypass, has a dependent child, or is/was married</td></tr>
+  </table>
+  <ul>
+    <li><mark><b>Sexual harassment examples</b>: quid pro quo, unwanted sexual advances, requests for sexual favors</mark>, physical/non-verbal harassment, sexual violence, pregnancy discrimination. Sexism can be institutional, interpersonal or unconscious.</li>
+  </ul>
+  <div class="spectrum">
+    <div><b>PROBLEMATIC</b><span>gendered language · homophobic and sexist remarks · undesired flirtation</span><em>low recognition · high frequency</em></div>
+    <div><b>RISKY</b><span>quid pro quo · sexually graphic personal disclosures</span></div>
+    <div><b>ILLEGAL</b><span>stalking · non-consensual physical contact · sexual violence</span><em>high recognition · low frequency</em></div>
+  </div>
+  <h3><mark>Cycle of abuse (IPV)</mark></h3>
+  <div class="flow"><span><b>Tension-building</b><br>verbal abuse, irritability, controlling, “walking on eggshells”</span><span><b>Violent episode</b><br>irrational anger, violence, threats</span><span><b>Honeymoon</b><br><mark>remorse, promises to change, <b>gaslighting</b></mark> <b class="hy">★</b></span></div>
+  <ul>
+    <li>IPV affects 1 in 4 women and 1 in 10 men. Power &amp; Control wheel: <mark>coercion and <b>intimidation</b> (looks, gestures, smashing things, destroying property, abusing pets)</mark>.</li>
+    <li><mark>Impact of sexual harassment: <b>↑ anxiety and depression</b></mark>, alcohol and substance abuse, turnover, ↓ productivity and patient care. Alcohol plays a role in sexual abuse.</li>
+    <li>IPV screening tools: HARK, PVS, WAST.</li>
+  </ul>
+</section>
+
+<section class="step" data-lec="13" id="g13">
+  <h2>Rapid Review: numbers, cutoffs &amp; “first steps”</h2>
+  <p class="lede">Read this one-pager the night before.</p>
+  <div class="rr">
+    <div><b>Day 5 / Day 7</b>Blastocyst / implantation</div>
+    <div><b>Week 7</b>Gonads differentiate (testes 7–8, ovaries 13–14)</div>
+    <div><b>Week 12</b>External genitalia show sex</div>
+    <div><b>9–14 wk</b>Androgen exposure → ambiguous female genitalia</div>
+    <div><b>5–7 M → 1–2 M</b>Oocytes at 20 wk → at birth; arrested in prophase I</div>
+    <div><b>9–13 / 11–15.5</b>Thelarche / menarche; &gt;5 y apart = delayed</div>
+    <div><b>Kinsey 0–6</b>0 hetero, 6 homo</div>
+    <div><b>~30% ↑ IgA</b>Sex 1–2×/week</div>
+    <div><b>54%</b>Trans youth suicide attempts</div>
+    <div><b>≥6 mo + ≥2</b>DSM-5 gender dysphoria</div>
+    <div><b>q3 months</b>Lipids on T; K⁺/Cr on spironolactone (year one)</div>
+    <div><b>Hct &gt;55%</b>Absolute CI to testosterone</div>
+    <div><b>5 y or &gt;50</b>Breast screening on feminizing HT</div>
+    <div><b>~85%</b>Of FSD is HSDD</div>
+    <div><b>43% vs 31%</b>Sexual dysfunction, women vs men</div>
+    <div><b>3–4 s → 15–30 s</b>Lift → relief (pelvic congestion)</div>
+    <div><b>&lt;1 · 5–10 · 30–50 min</b>Premature · normal · delayed</div>
+    <div><b>90–95% / 95%</b>Psychologic: PE / delayed</div>
+    <div><b>2–3 mo, ~100%</b>Start/stop technique</div>
+    <div><b>&gt;4 h</b>Priapism</div>
+    <div><b>6 months</b>Most paraphilic disorders</div>
+    <div><b>≥3 occasions</b>Frotteuristic</div>
+    <div><b>&gt;16 and 5 y older</b>Pedophilic disorder</div>
+    <div><b>5 years</b>Full remission</div>
+    <div><b>20–50%</b>Exhibitionist re-arrest</div>
+    <div><b>33 psi / 5–6 psi</b>Trachea / carotids</div>
+    <div><b>10%</b>US violent deaths from strangulation</div>
+    <div><b>80%</b>Rapes by someone known</div>
+    <div><b>2–10%</b>False reports</div>
+    <div><b>88% / 63%</b>Trafficked people who saw a provider / of those, seen in the ER</div>
+    <div><b>2000</b>TVPA makes trafficking a federal crime</div>
+    <div><b>1 in 4 / 1 in 10</b>IPV in women / men</div>
+  </div>
+  <h3>“What do you do first?”</h3>
+  <table class="tbl">
+    <tr><td>Starting gender transition</td><td>Meet with a mental health provider (WPATH)</td></tr>
+    <tr><td>Suspected trafficking</td><td>Build rapport and interview alone. No police without consent for a competent adult.</td></tr>
+    <tr><td>Sexual assault exam</td><td>Triage immediate needs. Explain your role and ask before touching.</td></tr>
+    <tr><td>Misgendered a patient</td><td>Prompt, succinct apology</td></tr>
+    <tr><td>Need pronouns</td><td>Introduce yourself with your own; use intake forms</td></tr>
+    <tr><td>Teen with pelvic congestion</td><td>Lift a heavy object for 3–4 s</td></tr>
+    <tr><td>Premature ejaculation</td><td>Sensate focus / start-stop; no FDA drug</td></tr>
+    <tr><td>HSDD, premenopausal</td><td>Addyi; if she’s on an SSRI, switch to bupropion</td></tr>
+    <tr><td>Postmenopausal dyspareunia, short vagina</td><td>Estrogen cream</td></tr>
+    <tr><td>Vaginismus</td><td>Myofascial release</td></tr>
+    <tr><td>Arousal disorder</td><td>EROS-CTD</td></tr>
+    <tr><td>Frotteurism or sadism</td><td>Medroxyprogesterone / cyproterone</td></tr>
+  </table>
+</section>
+</div>
+      <div class="stepnav" id="stepnav">
+        <button class="btn" id="prevBtn">← Back</button>
+        <div class="r">
+          <button class="btn" id="allToggle">Show whole guide</button>
+          <button class="btn" id="quizBtn">Quiz this lecture</button>
+          <button class="btn" id="doneBtn">Mark done</button>
+          <button class="btn primary" id="nextBtn">Next →</button>
+        </div>
+      </div>
+    </section>
+    <section id="v-q" class="hidden">
+      <div class="lechead"><span class="onpill" id="qpill"></span><h1 id="qtitle"></h1></div>
+      <div class="sub" id="qsub"></div>
+      <div class="lecacc" id="lecacc"></div>
+      <div class="divider"></div>
+      <div id="qlist"></div>
+    </section>
+  </main>
+</div>
+<script>
+// Human Sexuality Question Packet — transcribed exactly from "Human Sexuality Question Packet.docx.pdf".
+// Options keep their original A–E order. `ans` is the packet key letter unless `note` explains a correction.
+const PACKET = [
+P(1,1,"What is human sexuality?",["the way someone loves others","biological sex","fundamental drive behind one’s feelings, thoughts, and behaviors","social construct of one’s sexuality","affinity for partners"],"C",
+ "Lecture 1 defines human sexuality as the fundamental drive behind one’s feelings, thoughts and behaviors — the means of biological reproduction and the psychological and sociological representations of ourselves. Biological sex is a separate term (chromosomes + internal/external organs)."),
+P(2,1,"What day does the fertilized ovum/embryo begin to implant?",["day 3","day 5","day 7","24 hours","day 4"],"C",
+ "Timeline: divides within 24 h (zygote day 1) → 16 cells by day 4 → blastocyst by day 5 → blastocyst moves into the uterus and implants into the endometrium (~day 7)."),
+P(3,1,"A 17yo pt presents with webbed neck, short stature, streak ovaries and has not started menstruation, what is their karyotype?",["46,XX","46,XY","47,XXY","45,XO","47,XXO"],"D",
+ "Turner syndrome = monosomy X (45,XO): webbed neck, short stature, low hairline, shield chest/no breast development, abnormal carrying angle. Streak gonads come from excessively rapid germ-cell atresia (gonadal dysgenesis)."),
+P(4,1,"If a patient has a Y chromosome, what gene causes differentiation of what organ respectively?",["TDF, testes","SRY, testes","SRY, penis","TDF, scrotum","TDF, scrotum"],"B",
+ "SRY (sex-determining region of Y) is the gene; it causes production of TDF (testis-determining factor), which drives testes differentiation. TDF is the product, not the gene."),
+P(5,1,"A male pt presents w/ a karyotype 47,XXY. What type of hypogonadism does the pt have?",["functional hypogonadotropic hypogonadism","primary hypogonadotropic hypogonadism","hypergonadotropic hypogonadism (as printed in packet: “hypogonadotropic hypogonadism”)","secondary hypogonadotropic hypogonadism","the pt doesn’t have hypogonadism"],"C",
+ "Klinefelter (47,XXY): male sex organs with some female characteristics. The testes themselves fail (primary hypogonadism), so FSH/LH are HIGH → hypergonadotropic hypogonadism.",
+ "The packet prints option C as “hypogonadotropic hypogonadism”, but its key picks C and Klinefelter is hyper-gonadotropic (primary testicular failure, high LH/FSH). Option text corrected here."),
+P(6,2,"A pt states their sexual orientation is sapiosexual. What are they attracted to?",["not exclusively the opposite sex","opposite sex","anyone regardless of gender","intelligence","not attracted to people but still want sex"],"D",
+ "Sapiosexual = attraction based on another person’s intelligence. (C = pansexual; E = cupiosexual.) The glossary slide says “not for memorization”, but this one made the packet."),
+P(7,5,"Which is below is one of the 5 Ps of Sexual Hx Taking?",["Prevention of pregnancy","Prevention of sex","Problem solving","Projection","Pain management"],"A",
+ "CDC 5 Ps: Partners, Practices, Protection from STIs, Past history of STIs, Prevention of pregnancy (the newer version adds Plus — pleasure/problems/pride)."),
+P(8,5,"True or False? A 27 yo M (he/him/his) presents to the office for STI testing. He identifies as bisexual, but has been monogamous w/ an HIV (-) male for the past year. They use condoms consistently. His last STI testing 6 mo ago was negative. He admits to smoking marijuana and works as a finance manager. He needs to be prescribed PrEP.",["True","False"],"B",
+ "False. A mutually monogamous relationship with an HIV-negative partner, consistent condom use and negative recent testing = no substantial ongoing HIV risk. Orientation alone (bisexual/MSM) does not mandate PrEP — PrEP is discussed when risk is present."),
+P(9,3,"What is the phase of Masters and Johnson Research on the human sexual response cycle where the testicles withdraw into the scrotum?",["excitement","resolution","sensations","plateau","orgasmic"],"D",
+ "Plateau: testicles withdrawn up into the scrotum, clitoris engorged and retracts under the hood, inner 2/3 of vagina expands/orgasmic platform, sex flush. (Excitement = scrotum tightens, spermatic cord shortens, testes elevate.) “Sensations” is a Whipple & Brash-McGreer stage."),
+P(10,3,"According to Masters and Johnson Research, why can’t males have multiple orgasms?",["they can have multiple orgasms","they enter a refractory period","external factors","they plateau","they have a need for intimacy"],"B",
+ "In resolution, women may rapidly return to the orgasmic phase (multiple orgasms); males enter a refractory period during which they cannot reach orgasm — its duration varies and lengthens with age."),
+P(11,3,"What research explains female’s sexual response as a goal for personal satisfaction and includes the need for intimacy?",["Masters and Johnson","Whipple and Brash-McGreer","Basson’s Non-Linear"],"C",
+ "Basson (2005): incorporates the need for intimacy; desire can be reactive or spontaneous; orgasm may contribute to but is not necessary for satisfaction; goal = personal (physical and/or emotional) satisfaction."),
+P(12,4,"What proposes that kids learn gender roles from their culture and use it as a cognitive framework to help us understand each other, largely driven by parents?",["theory of child development","social construct theory","gender schema theory","social learning theory","parental influence theory"],"C",
+ "Gender Schema Theory (Sandra Bem, 1981): a cognitive framework/cultural “recipe”; socializing agents teach roles, and parents exert the greatest influence. Social learning theory = learned by observation/imitation through reward and punishment."),
+P(13,4,"What is gender? Always use preferred pronouns!",["a social construct","something you’re born with","sexual orientation","a biological construct","a pronoun"],"A",
+ "Gender = socially constructed, culturally specific roles, attitudes and behaviors a society associates with males and females. Sex is the biological construct."),
+P(14,5,"What STI an anorectal and digital anorectal exam (DARE) protect against?",["Hep C","syphilis","HIV","HPV","Treponema"],"D",
+ "Anal Pap/anorectal screening targets HPV — certain HPV types cause anal and oral cancers, and rising anal cancer has driven vaccination (Gardasil) and continued screening."),
+P(15,5,"What is a barrier in seeking healthcare for the LGBTQ+ community?",["they must prove HIV (-) status","positive experiences","not enough STI tests","there are no barriers","low insurance rates"],"E",
+ "Barriers include lack of insurance coverage (mental health, hormones, surgery), fear of discrimination, derogatory interactions, having to educate the provider, confidentiality concerns."),
+P(16,5,"Which member of the LGBTQ+ community faces the most barriers in healthcare?",["bisexual pts","queer pts","transgender pts","gay pts","lesbian pts"],"C",
+ "“Within the medical community, transgender individuals face even more significant barriers to healthcare.” 28% postponed care for fear of discrimination; 19% refused care outright."),
+P(17,12,"What provides equal protection to all persons?",["19th amendment","14th amendment","Title IX","Title VII","VAWA Reauthorization Act"],"B",
+ "14th Amendment (1868) = equal protection to all persons. 19th (1920) = voting rights not denied on account of sex. Title IX = education. Title VII = employment."),
+P(18,12,"Based on the spectrum of sex-based misconduct, on clinical rotations, you notice a doctor continuously flirt with a nurse. She asks him to stop politely, then he taps her buttocks and says “I’m just kidding, don’t take it seriously”. What type of sex-based misconduct is this?",["illegal","suspect","inappropriate","risky","borderline"],"D",
+ "Spectrum: PROBLEMATIC (undesired flirtation, sexist/homophobic remarks, gendered language) → RISKY (quid pro quo, sexually graphic personal disclosures) → ILLEGAL (stalking, non-consensual physical contact, sexual violence).",
+ "Packet key = D (risky). Heads-up: the Lecture 12 spectrum slide lists “non-consensual physical contact” under ILLEGAL, so an exam version that stresses the unwanted touch could want “illegal”. Know both the packet answer and the slide."),
+P(19,12,"A pt presents to the ED with a black eye and open laceration saying he fell. You notice some bruises that’s shaped like a hand on his forearm. You ask if everything is okay at home, he replies yes he just needs some stitches so he can leave. His partner shows up to the ED with some flowers in his hands asking the pt if he was okay. Based on the Cycle of Abuse, what period/phase is occurring?",["violent episode","tension-building period","honeymoon phase","forgiveness phase","make-up phase"],"C",
+ "Cycle of abuse: tension-building (verbal abuse, irritability, controlling, “walking on eggshells”) → violent episode → honeymoon (remorse, promises to change, gaslighting). Flowers after the injury = honeymoon."),
+P(20,7,"A 45 yo pt presents stating for the past year, she’s been unable to lubricate or have orgasms as she did previously. It is causing her significant issues in her marriage. She states it’s because she has lack of sexual interest. She has a PMH of depression tx w/ SSRIs and still menstruates. Dx?",["orgasmic disorder","female sexual dysfunction","hypoactive sexual desire","depression","anxious sex disorder"],"C",
+ "Root problem = lack of interest + distress → HSDD, the most common FSD (~85% of women with FSD). Low desire then leads to poor arousal and orgasm difficulty."),
+P(21,7,"How do you tx the pt above?",["hormone replacement therapy","ADDYI","lubricant cream","psychotherapy","Start and Stop technique"],"B",
+ "Addyi (flibanserin) is the first FDA-approved treatment for acquired, generalized HSDD in women who have NOT gone through menopause — she still menstruates. Start/Stop is for male ejaculatory problems."),
+P(22,7,"What is the most likely cause of her FSD? What should she switch to?",["her age","menopause","depression","SSRIs","the lack of lubrication"],"D",
+ "SSRIs can cause any type of sexual dysfunction (desire, arousal, orgasm). Switch the antidepressant — bupropion HCl is associated with increased libido/desire."),
+P(23,8,"A teen male is in school and begins to have male pelvic congestion syndrome. What would give him immediate relief?",["not thinking about it","medications","going home","going to the bathroom","lifting a heavy object for 3-4 seconds"],"E",
+ "Immediate relief: lift a heavy object (car, desk) for 3–4 seconds → relief in 15–30 seconds by shunting blood from the splanchnic circulation to skeletal muscle. Definitive fix = restructure habits / ejaculation."),
+P(24,8,"What is the 100% success rate treatment for a male who ejaculates less than 1 minute that also suffers distress?",["Start and Stop Technique","Medications","Therapy","Condoms"],"A",
+ "Premature ejaculation (<1 min + distress): Masters & Johnson sensate focus / Kaplan start-stop (squeeze) technique, ~2–3 months, nearly 100% success. No drug is FDA-approved for PE."),
+P(25,8,"A male has had an erection for 4.5 hrs post penetration and ejaculation. It’s starting to hurt. Dx?",["priapism","male pelvic congestion syndrome","premature ejaculation","penile syndrome","Klinefelters"],"A",
+ "Priapism = painful erection lasting >4 hours not related to (or persisting after) sexual stimulation — a urologic emergency. Pelvic congestion is ache from arousal WITHOUT ejaculation."),
+P(26,8,"What is a hormonal condition that lowers libido?",["cirrhosis","tuberculosis","hypothyroidism","CHF","Addison’s disease"],"C",
+ "Hypothyroidism is on the “Conditions that lower libido” table.",
+ "Watch out: the Lecture 8 table lists cirrhosis, TB, CHF AND Addison’s disease as libido-lowering too, and Addison’s is also hormonal. Packet key = C; on the real exam read for the single best “hormonal” answer offered."),
+P(27,9,"What’s the difference between behavior and disorder in regard to paraphilia disorders?",["acting on the impulse","clinical distress","thinking about the action","ability to recover","recidivism"],"B",
+ "Most people with atypical sexual interests do NOT have a disorder. It becomes a paraphilic DISORDER with personal distress / inability to function (or harm to, or lack of consent from, another person)."),
+P(28,9,"What is the most common law breaking sexual behavior?",["exhibitionistic disorder","frotteuristic disorder","voyeuristic disorder","pedophilia disorder","sexual masochism disorder"],"C",
+ "Voyeurism is the most common of the law-breaking sexual behaviors (and a precursor to voyeuristic disorder). Exhibitionism has one of the highest recidivism rates."),
+P(29,9,"What antiandrogens can provide significant improvement in sx for frotteuristic and sexual sadism disorder?",["medroxyprogesterone and cyproterone","progesterone and hydrocortisone","PDE-5 inhibitor and hormonal replacement","spironolactone and metoprolol","misoprostol and estrogen"],"A",
+ "Antiandrogenic / synthetic female hormones — medroxyprogesterone and cyproterone — plus SSRIs and antipsychotics give significant symptom improvement."),
+P(30,9,"A pt presents to their therapist for a follow-up. They state they’ve had urges to touch and rub on their coworker. The pt says the urges have happened for 5 months, at least once per month. The pt claims to have never acted on it but can no longer work with their coworker. Why can’t frotteuristic disorder be dx?",["the pt never acted on the impulse","the pt doesn’t have clinical distress","there haven’t been enough occasions","the length of time since urges started","the pt does have frotteuristic disorder"],"D",
+ "Frotteuristic disorder needs urges ≥6 MONTHS (and recurrent touching on ≥3 occasions). Diagnosis CAN be made without acting if the thoughts cause significant distress — so A is wrong; 5 months is the problem."),
+P(31,10,"What’s a physical effect of sexual assault and/or IPV?",["increased chance of depression","nausea/vomiting/abd pain","fear","PTSD"],"B",
+ "Physical effects: GI (nausea, vomiting, abdominal pain, diarrhea, IBS), cardiopulmonary/neuro, genital/reproductive. Fear, PTSD and depression are emotional effects."),
+P(32,10,"A pt presents to the ED w/ petechial hemorrhage, hoarseness, and a sore throat. How much pressure did it take to cause these injuries if there was total occlusion?",["33 lbs psi","12 lbs psi","22 lbs psi","5 lbs psi"],"A",
+ "33 lb psi closes the trachea (more than opening a soda, less than a good handshake). 5–6 lb psi occludes the carotids (like pulling a trigger). Strangulation = most lethal form of DV; ~10% of US violent deaths."),
+P(33,11,"Human trafficking is exploiting a person through force, fraud or ____.",["threats","money","coercion","harm","lying"],"C",
+ "Force, fraud, or coercion — for the purpose of commercial sex or labor/services."),
+P(34,11,"A 19yo F presents w/ a male who claims to be her cousin. The male answers all the questions and claims they don’t have insurance or identification. The 19yo F requests birth control but doesn’t speak the remainder of the visit. What do you have suspicion for?",["mental health disorder","child abuse","sexual abuse","physical abuse","human trafficking"],"E",
+ "Most common clue = a person who seems to be in control of the victim and the situation (completes paperwork, speaks for the patient). Plus no ID, no insurance/cash. Next: try to interview her alone and build rapport."),
+P(35,11,"A person who is recognized for the strength that it takes to heal after a traumatic experience is a…",["victim","hero","survivor","strong person","leader"],"C",
+ "Survivor = recognized for the strength it takes to continue to heal. Victim = suffered harm from criminal conduct (legal implications). Both terms are acceptable."),
+P(36,6,"What is it called when a person has a sense of alienation from their assigned gender?",["gender bias","transgender","gender identity","gender dysphoria","gender expression"],"D",
+ "Gender dysphoria: a clinical symptom — sense of alienation from one’s assigned gender; DSM-5 focuses on distress from the incongruence. Not all transgender people have dysphoria."),
+P(37,6,"If a pt identifies as FTM, what was their assigned sex/gender?",["female","male","transgender","unisex"],"A",
+ "FTM = female-to-male = transgender male = assigned female at birth (AFAB)."),
+P(38,6,"What is a permanent effect of spironolactone use?",["decreased breast growth","DVT","increased muscle mass","decreased baldness","increased libido"],"D",
+ "Spironolactone is the most common anti-androgen in feminizing therapy → reduced testicular volume (TQ point), reduced hair growth/androgenic balding. Breast growth INCREASES; DVT is an estrogen risk."),
+P(39,6,"A pt presents and wants to start their gender transition. What is the first step in the Standards of Care according to WPATH?",["hormone therapy","surgery","pick a name","transition to real life experiences","meet w/ a mental health provider"],"E",
+ "WPATH order: (1) mental health provider → (2) hormone therapy → (3) “real-life” experience → (4) surgery."),
+];
+function P(n,lec,stem,opts,ans,exp,note){return{id:"P"+n,src:"P",num:n,lec,stem,opts,ans:"ABCDE".indexOf(ans),exp,note:note||"",fixed:true};}
+
+// TQ-based questions (src "T") built from the three TQ files, plus lecture gap-fill (src "L").
+// The FIRST option is the correct one; the site shuffles options with a fixed seed per question.
+const TQ_A = [
+// ───────── Lecture 1 — Foundation of Human Sexuality ─────────
+T(1,"Which nerve innervates the clitoris and the area immediately surrounding it?",["Dorsal nerve (pudendal branch)","Ilioinguinal nerve","Genital branch of the genitofemoral nerve","Pelvic splanchnic nerves (S2–S4)","Obturator nerve"],
+ "TQ: the dorsal nerve that branches off the pudendal nerve innervates the clitoris and the immediate area, making it very sensitive to direct or indirect touch or pressure."),
+T(1,"Per Lecture 1, semen contains fluid from which structures?",["Epididymis, seminal vesicle, prostate, vas deferens","Seminiferous tubules and rete testis only","Prostate and bulbourethral glands only","Seminal vesicles and urethra only","Leydig cells and epididymis"],
+ "TQ wording: semen contains fluid from the epididymis, seminal vesicle, prostate gland and vas deferens. The fluid nourishes sperm and clots so it clings inside the vagina."),
+T(1,"A woman has had chlamydia three times. Per the TQ notes, what is the mechanism of her infertility?",["Loss of cervical mucus; sperm can’t penetrate","Premature ovarian atresia","Anovulation from hyperprolactinemia","Antisperm antibodies in semen","Uterine septum formation"],
+ "TQ: chlamydia more than 2× → no (normal) cervical mucus → sperm can’t penetrate → infertility."),
+T(1,"Put the four stages of sex determination in order.",["Chromosomal → gonadal → phenotypic → secondary characteristics","Gonadal → chromosomal → phenotypic → secondary characteristics","Chromosomal → phenotypic → gonadal → secondary characteristics","Phenotypic → gonadal → chromosomal → secondary characteristics","Chromosomal → gonadal → secondary characteristics → phenotypic"],
+ "Four stages: chromosomal (genetic) → gonadal sex → phenotypic sex (differentiation of genitalia) → development of secondary physical characteristics."),
+T(1,"Which chromosome pair determines biological sex, and what decides genetic sex?",["The 23rd pair; presence of a Y","The 21st pair; number of X chromosomes","The 23rd pair; number of X chromosomes","The 1st pair; presence of SRY on the X","The 22nd pair; maternal imprinting"],
+ "Each parent contributes 23 chromosomes; the 23rd pair (XX/XY) determines sex. Genetic sex depends on the presence or absence of the Y."),
+T(1,"Turner syndrome (45,XO) is the classic example of which numerical chromosomal abnormality?",["Monosomy (aneuploidy)","Trisomy","Robertsonian translocation","Isochromosome","Triploidy"],
+ "Aneuploidy = abnormal chromosome number. Monosomy = missing one of a pair (Turner, one sex chromosome). Most common trisomy = Down syndrome (extra 21). 70% of first-trimester spontaneous abortions are chromosomal."),
+T(1,"Which finding fits Klinefelter syndrome as taught in this course?",["47,XXY; male organs with some female traits","45,XO female with webbed neck","46,XY with female external genitalia and no uterus","46,XX with clitoromegaly at birth","47,XYY with increased criminality"],
+ "Klinefelter = XXY: male sex organs with female characteristics (e.g., gynecomastia, small testes). TQ note: “no criminality” — that’s an old myth, don’t pick it."),
+T(1,"The mesonephric (Wolffian) ducts give rise to which structures in a male?",["Epididymis, vas deferens and ejaculatory duct","Fallopian tubes, uterus and upper vagina","Prostate and bulbourethral glands","Glans penis and penile shaft","Seminiferous tubules and rete testis"],
+ "TQ: Wolffian → epididymis, vas deferens, ejaculatory duct (supported by testosterone). Müllerian (paramesonephric) → fallopian tubes, uterus, upper vagina."),
+T(1,"The paramesonephric (Müllerian) ducts form which female structures?",["Fallopian tubes, uterus, upper vagina","Ovaries and fallopian tubes","Labia minora and clitoris","Lower vagina and vestibule","Epoophoron and Gartner duct"],
+ "Müllerian ducts → fallopian tubes, uterus, upper vagina. In females the Wolffian ducts degenerate (no testosterone, no MIS)."),
+T(1,"In a male embryo, what causes the Müllerian ducts to degenerate?",["MIS secreted by the testes","Testosterone acting on Wolffian ducts","Estrogen withdrawal at 12 weeks","DHT from the genital tubercle","Absence of the X chromosome"],
+ "Testes secrete MIS → Müllerian duct degeneration + Wolffian duct persistence = male. Female = Müllerian persists + Wolffian degenerates."),
+T(1,"Match the embryologic structure: the genital tubercle becomes ___ in males and ___ in females.",["Glans penis; clitoris","Scrotum; labia majora","Penile shaft; labia minora","Prostate; Skene glands","Glans penis; labia minora"],
+ "Genital tubercle → glans penis / clitoris. Urethral folds → shaft of penis / labia minora. Genital (labioscrotal) swellings → scrotum / labia majora."),
+T(1,"The genital (labioscrotal) swellings become which structures?",["Scrotum in males; labia majora in females","Penile shaft in males; labia minora in females","Glans penis in males; clitoris in females","Prostate in males; vestibule in females","Epididymis in males; ovary in females"],
+ "Swellings → scrotum / labia majora. Folds → penile shaft / labia minora."),
+T(1,"Approximately how many germ cells remain in the ovaries at birth, and in which phase are oocytes arrested?",["1–2 million; prophase of meiosis I","5–7 million; metaphase of meiosis II","400,000; prophase of meiosis II","1–2 million; metaphase of meiosis I","10 million; anaphase of meiosis I"],
+ "5–7 million germ cells at 20 weeks; atresia begins before birth → 1–2 million at birth. Meiosis is arrested in prophase of the first meiotic division until puberty. Women are born with all their eggs; by age 40 the supply is significantly reduced (fertility problems)."),
+T(1,"Androgen insensitivity syndrome: which description is correct?",["46,XY, female appearance, no uterus, undescended testes","46,XX, virilized genitalia from excess adrenal androgens","45,XO, streak gonads, short stature","47,XXY, small testes, gynecomastia","46,XY with uterus and ambiguous genitalia"],
+ "AIS (formerly testicular feminization): genetic male, normal testosterone but tissues are insensitive → feminized development; often tall and thin; no uterus, undescended testes that must be removed (highly carcinogenic)."),
+T(1,"A newborn genetic female has ambiguous, male-appearing genitalia, hyperkalemia and hyponatremia. Which condition?",["Classic salt-wasting CAH","Simple virilizing CAH","Androgen insensitivity syndrome","Turner syndrome","Klinefelter syndrome"],
+ "CAH = genetic female with excess prenatal androgens → male-appearing genitals/clitoromegaly. Classic salt-wasting: 21-hydroxylase deficiency, low cortisol AND aldosterone → ↑K, ↓Na. Simple virilizing: ↓cortisol, NORMAL aldosterone, ↑androgens. Autosomal recessive."),
+T(1,"What are the normal age ranges for thelarche and menarche?",["Thelarche 9–13 y; menarche 11–15.5 y","Thelarche 7–9 y; menarche 9–11 y","Thelarche 11–15 y; menarche 13–17 y","Thelarche 12–14 y; menarche 12–14 y","Thelarche 8–10 y; menarche 15–18 y"],
+ "Estrogen drives thelarche (breast enlargement) at 9–13 y.o. and growth of internal structures; menarche 11–15.5 y.o.; ovulatory cycles begin shortly after menarche."),
+T(1,"Which finding defines delayed (abnormal) puberty in a girl?",["More than 5 years between thelarche and menarche","Menarche at age 14","Thelarche at age 9","Pubic hair before breast budding","Ovulatory cycles within a year of menarche"],
+ "Delayed puberty: no breast growth by 12; >5 years between thelarche and menarche; no menarche by 15. Boys: no testicular enlargement by 14; no adrenarche by 15."),
+T(1,"During ovulation, a follicle expels a ripened ovum under the stimulation of which hormones?",["LH and FSH","Estrogen and progesterone","Prolactin and oxytocin","hCG and inhibin","GnRH and testosterone"],
+ "TQ: the follicle expels the ripened egg under LH and FSH stimulation; the empty follicle (corpus luteum) then secretes progesterone."),
+T(1,"Maternal pre-existing diabetes increases the risk of which defect mentioned in the TQ notes?",["Open neural tube defect","Cleft lip","Turner syndrome","Androgen insensitivity","Hypospadias"],
+ "TQ note: hyperglycemia interferes with neural tube closure → open neural tube defect. Organogenesis happens around the 7th week after conception."),
+T(1,"When do the gonads differentiate, and when is biological sex evident from the external genitalia?",["Gonads at week 7; external genitalia by week 12","Gonads at week 4; external genitalia at week 8","Gonads at week 12; external genitalia at week 20","Gonads at week 7; external genitalia evident at birth only","Gonads at week 16; external genitalia at week 24"],
+ "At week 7 the embryo has paired gonads, both duct sets and rudimentary external genitalia; testes form at 7–8 wk, ovaries 13–14 wk. By week 12 sex is evident from the genitalia."),
+L(1,"A female fetus is exposed to androgens. During which window does exposure cause external ambiguity such as fused labia or clitoromegaly?",["9–14 weeks","1–3 weeks","20–24 weeks","After 30 weeks","Only after birth"],
+ "Lecture 1: androgen exposure between 9–14 weeks can cause variable external ambiguity (fused labia, clitoromegaly)."),
+
+// ───────── Lecture 2 — Expressions of Sexuality (few TQs → gap-fill from objectives) ─────────
+T(2,"How does Lecture 2 define a person’s “sex”?",["Biologic: genetics, anatomy, hormones","A social construct of roles and behaviors","A person’s internal sense of self","Who a person is attracted to","How a person presents to the world"],
+ "TQ: Sex = biologic (genetics, anatomy, hormones). Gender = how individuals perceive themselves (a spectrum). Orientation = who you are attracted to."),
+L(2,"Which change in hormone levels occurs after orgasm?",["↑ Oxytocin, ↑ prolactin, ↓ cortisol","↑ Cortisol, ↓ oxytocin, ↓ prolactin","↑ Testosterone, ↑ cortisol, ↓ prolactin","↓ Oxytocin, ↑ dopamine, ↑ cortisol","No measurable change"],
+ "Post orgasm: increased oxytocin, increased prolactin, decreased cortisol — the “why” behind the positive effects of sexual contact."),
+L(2,"Why does prolactin rise after orgasm?",["It signals satisfaction and inhibits dopamine","It stimulates dopamine to restart arousal","It raises cortisol to end the response","It triggers the refractory period by blocking oxytocin","It increases testosterone for the next encounter"],
+ "Prolactin ↑ = sign of sexual satisfaction; it decreases arousal via dopamine inhibition. Hyperprolactinemia → infertility, low desire, erectile dysfunction."),
+L(2,"Which effect is attributed to increased oxytocin?",["Increased trust and pair bonding","Increased cortisol and anxiety","Mammary gland development","Inhibition of dopamine","Increased IgE production"],
+ "Oxytocin (hypothalamic neuropeptide): sedating, ↑ trust, ↓ stress/depression/anxiety, ↓ inflammation, pair bonding."),
+L(2,"In the immunity study cited in Lecture 2, students having sex 1–2 times per week had what finding?",["About 30% higher IgA than abstinent students","Lower IgA than abstinent students","Higher IgE levels","No difference at any frequency","Higher IgA that rose further at 3–4 times per week"],
+ "~30% higher IgA with 1–2×/week; NOT consistent at 3–4×/week. Men post-masturbation had a transient ↑ in leukocytes (killer cells)."),
+L(2,"Which positive effect of sexual contact is matched to the correct condition?",["Kissing → decreased IgE and allergic symptoms","Orgasm → increased menstrual pain","Affectionate touch → increased blood pressure","Sexual vibration in MS → increased spasm","Sex during migraine → worse head pain in most women"],
+ "Pain tolerance ↑ (60% of women had less migraine pain; orgasm ↓ menstrual pain), affectionate touch → CV relaxation, MS → ↓ spasm for hours, kissing → ↓ IgE, cognitive control ↑ post orgasm."),
+L(2,"Which is one of the eight dimensions of sexual expression?",["Personal presentation","Sexual orientation","Libido","Fertility","Gender schema"],
+ "Eight dimensions: aesthetical, emotional, verbal, physical, behavioral, personal presentation (clothing, mannerisms, tattoos, appearance), chosen lifestyle (monogamy, non-monogamy, celibacy), identity."),
+L(2,"A patient describes choosing celibacy after years of monogamy. Which dimension of sexual expression is this?",["Chosen lifestyle","Aesthetical","Verbal","Personal presentation","Emotional"],
+ "Chosen lifestyle = choices about monogamy, non-monogamy or celibacy; shaped by orientation and community identification."),
+L(2,"Which is listed as a factor that influences sexual expression?",["Culture and personal values","Blood type","Handedness","Kinsey score at birth","Number of siblings only"],
+ "Five factors: upbringing, beliefs, personal values, culture, personal identity (also age, religion, past experiences such as trauma, psychological factors)."),
+L(2,"Gender identity vs gender expression — which is correct?",["Identity is internal; expression is external","Identity is external; expression is internal","Both are determined by chromosomes","Expression always matches identity","Identity is the same as sexual orientation"],
+ "Gender identity = internal sense (may not be obvious). Gender expression = external and may or may not conform to masculine/feminine norms."),
+L(2,"Which statement about transgender identity and sexual orientation is correct?",["Gender identity does not imply orientation","Transgender people are by definition gay","Orientation determines gender identity","Transgender people are asexual","Orientation changes automatically after transition"],
+ "Sexual orientation is independent of gender identity — transgender people may be straight, gay, lesbian, bisexual, etc."),
+L(2,"A 52-year-old who identified as heterosexual for decades now reports attraction to the same sex. Which term describes this?",["Sexual fluidity","Gender dysphoria","Bicurious","Heteronormativity","Erasure"],
+ "Sexual fluidity: orientation can change at any point in life; some people explore more with age."),
+L(2,"A person feels sexual attraction only after forming a strong emotional bond. Which term fits?",["Demisexual","Asexual","Pansexual","Fraysexual","Allosexual"],
+ "Demisexual = attraction develops through a strong emotional connection (fraysexual is the opposite). Asexual ≈ 1% of the population — little or no interest in sex, may still want intimacy."),
+L(2,"Which is a necessary/ethical element of healthy sexual expression?",["Consent that is voluntary and mutual","Orgasm in every encounter","Monogamy","Marriage","Identical desires between partners"],
+ "Elements: consent, freedom from coercion, safety, authenticity, communication, respect, privacy."),
+
+// ───────── Lecture 3 — The Human Sexual Response ─────────
+T(3,"On the Kinsey Scale, what do 0 and 6 represent?",["0 = exclusively heterosexual; 6 = exclusively homosexual","0 = asexual; 6 = hypersexual","0 = exclusively homosexual; 6 = exclusively heterosexual","0 = no desire; 6 = maximal desire","0 = cisgender; 6 = transgender"],
+ "Kinsey Scale 0–6 measures sexual orientation. Kinsey (father of the sexual revolution) used interviews of >18,000 people and found men and women more alike than thought."),
+T(3,"What was a key finding of Kinsey’s research?",["Men and women are more alike sexually than thought","Women had no sexual desire after menopause","Sexual response is purely hormonal","Homosexual experiences were extremely rare in men","Orgasm is required for satisfaction"],
+ "Kinsey: men and women more alike; behaviors shaped by social/cultural forces; many men reported homosexual thoughts/experiences. TQ: men and women are similar in physiologic RESPONSE."),
+T(3,"Which statement reflects Masters and Johnson’s contribution?",["Showed women can have multiple orgasms","Created the circular model of female response","Introduced desire as the first phase","Showed orgasm is not needed for satisfaction","Developed the Kinsey scale"],
+ "Masters & Johnson (Human Sexual Response, 1966): first lab study of sexual physiology; sexuality healthy; women can have multiple orgasms; desire persists into old age; four stages: excitement → plateau → orgasmic → resolution (linear)."),
+T(3,"What is the first sign of arousal in males, and in which phase does it occur?",["Penile erection — excitement phase","Testicular withdrawal — plateau phase","Sex flush — orgasmic phase","Scrotal relaxation — resolution phase","Ejaculation — plateau phase"],
+ "Excitement (minutes to hours): myotonia, ↑HR/RR, flushed skin, fuller breasts/erect nipples, ↑genital blood flow, vaginal lubrication, penile erection (first sign), scrotum tightens and spermatic cord shortens, elevating the testicles."),
+T(3,"In which phase does the clitoris become engorged and retract under the clitoral hood?",["Plateau","Excitement","Orgasmic","Resolution","Refractory"],
+ "Plateau: extends to the brink of orgasm — clitoris engorged/highly sensitive and retracts under the hood, cervix and uterus pull upward, inner 2/3 of vagina expands and uterus tilts forward (orgasmic platform), outer 1/3 engorged and narrowed, testes withdrawn, sex flush, ↑HR/BP/RR, muscle spasms of face/feet/hands."),
+T(3,"Which phase of the sexual response cycle is the shortest?",["Orgasmic","Excitement","Plateau","Resolution","Refractory period"],
+ "Orgasm = shortest phase: involuntary contractions, BP/HR/breathing at their highest, sudden forceful release of tension, vaginal and rhythmic uterine contractions, urethral/penile-base contractions → ejaculation."),
+T(3,"The professor said he would ask about this one: which phase is marked by a general sense of well-being?",["Resolution","Plateau","Excitement","Orgasmic","Seduction"],
+ "Resolution: body returns to baseline; general sense of well-being, enhanced intimacy, fatigue. Not always preceded by orgasm."),
+T(3,"What does the “orgasmic platform” refer to?",["Inner-vaginal expansion with uterine tilt in plateau","Rhythmic contraction of the urethra during orgasm","The refractory period in males","Elevation of the testes during excitement","The sex flush across the chest"],
+ "Plateau phase: inner 2/3 of the vagina expands and the uterus tilts forward, creating the orgasmic platform; outer 1/3 is engorged and narrowed."),
+T(3,"According to the professor, which three phases do ALL women experience?",["Excitement, plateau and resolution","Excitement, orgasm and resolution","Desire, arousal and orgasm","Seduction, sensation and surrender","Plateau, orgasm and refractory period"],
+ "TQ: 3 phases all women experience = excitement, plateau, resolution; orgasm is NOT required (Masters & Johnson female pattern B reaches plateau without orgasm)."),
+T(3,"On the Masters & Johnson female response graph, pattern B shows what?",["Plateau without orgasm","Multiple orgasms","A refractory period","A rapid rise to a single orgasm","Desire preceding excitement"],
+ "Female A: smooth transition with multiple orgasms. B: rises to plateau, no orgasm. C: excitement straight through orgasm and resolution. Male: refractory period."),
+T(3,"Which is a criticism of the Masters and Johnson model?",["It is linear and ignores desire","It includes too much emphasis on intimacy","It was based only on female subjects","It is circular","It considers relationship rewards and costs"],
+ "Criticisms: entirely linear, assumes males and females respond the same, ignores non-biological factors (desire, emotion, pleasure, satisfaction), overemphasizes intercourse and orgasm."),
+T(3,"Whipple and Brash-McGreer’s circular model includes which four stages?",["Seduction, sensations, surrender, reflection","Excitement, plateau, orgasm, resolution","Desire, arousal, orgasm, satisfaction","Intimacy, arousal, desire, reward","Tension, release, recovery, refractory"],
+ "1997 circular model (female): seduction (desire) → sensations (excitement) → surrender (orgasm) → reflection (resolution). Pleasure/satisfaction feeds the next experience; if unmet, desire for the next decreases."),
+T(3,"Which statement is unique to Basson’s non-linear model?",["Desire may follow arousal","Orgasm is required for resolution","The cycle is strictly linear","It applies only to men","It has exactly four fixed stages"],
+ "Basson (2005): intimacy-based; desire reactive or spontaneous; orgasm contributes to but isn’t necessary for satisfaction; relationship factors act as costs/rewards; applies to females but equally to males."),
+L(3,"Which statement summarizes the lecture’s conclusion about sexual response?",["Arousal can precede desire; satisfaction is multifactorial","Desire must always precede arousal","Satisfaction depends solely on orgasm","Response is identical in every person","External factors have no effect"],
+ "Conclusion: pleasure and satisfaction aren’t reliant on orgasm; sometimes arousal elicits desire; intimacy and rewards/costs shape the response."),
+
+// ───────── Lecture 4 — Gender Roles and the Gender Spectrum ─────────
+T(4,"Which theory says gender behavior is learned by observation and imitation through reward and punishment?",["Social learning theory","Gender schema theory","Basson’s theory","Displacement theory","Kinsey theory"],
+ "Social learning = reward/punishment, observation/imitation. Gender schema = cultural “recipe”/cognitive framework."),
+T(4,"Under Gender Schema Theory, which socializing agent exerts the greatest influence on a child?",["Parents","Peers","Television","Religion","Teachers"],
+ "TQ: socializing agents (educators, peers, TV, movies, books, religion) teach gender roles, but PARENTS probably exert the greatest influence. Theory by Sandra Bem, 1981 (enhanced by Martin & Halverson, 1983)."),
+T(4,"A person does not identify themselves as having any particular gender. Which term applies?",["Agender","Genderqueer","Gender fluid","Cisgender","Bigender"],
+ "Agender = no particular gender. Genderqueer = neither, both, or a combination. Gender fluid = not fixed; varies with situation. All fall under non-binary."),
+T(4,"Which terms fall under NON-binary gender?",["Agender, gender fluid, genderqueer","Cisgender, transgender male, transgender female","Heterosexual, bisexual, pansexual","AFAB, AMAB","Intersex, XY, XX"],
+ "Non-binary viewpoint: not assigned to either gender — gender fluid, agender, genderqueer, or simply non-binary (“enby”). Binary: male & female, including cisgender and binary trans people."),
+T(4,"What is the difference between gender identity and gender role?",["Identity is sense of self; role is expected behavior","Identity is chosen; role is biological","They are synonyms","Role is internal; identity is external","Identity is sexual orientation; role is anatomy"],
+ "Gender identity = individual’s sense of self influenced by biology, culture or environment. Gender role = expectations of how an individual should behave in society. Know cis vs trans."),
+T(4,"Which is one of the 5 Pillars of Allyship?",["Allyship is not a zero sum game","Allyship is about the ally","Talk is the investment","Avoid talking about the problem","Speaking is the foundation"],
+ "5 Pillars (Sonya Dreizler): (1) Allyship is not about you; (2) Listening is the foundation; (3) Talk about the problem; (4) Not a zero sum game; (5) Talk is cheap, action is investment."),
+T(4,"Which pillar of allyship is described as the foundation?",["Listening","Talking","Action","Education","Advocacy"],
+ "“Listening is the foundation of allyship.”"),
+T(4,"When advancing allyship in healthcare, which behavior is emphasized on the TQ list?",["Educate yourself and be willing to learn","Assume pronouns from appearance","Ask about gender identity out of curiosity","Correct patients who use non-standard terms","Disclose a patient’s identity to the team without consent"],
+ "Advancing allyship: educate yourself, be willing to learn, confront your biases, respect names/pronouns, correct misused pronouns, never “out” someone, ask need-to-know (not want-to-know) questions."),
+T(4,"Cisgender means:",["Gender identity corresponds with the sex assigned at birth","Gender identity differs from the sex assigned at birth","Attraction to all genders","No gender identity","Gender identity varies with situation"],
+ "Cis = identity matches sex assigned at birth. Trans = identity does not conform to sex assigned at birth."),
+L(4,"A gender-fluid patient presents and you are unsure which pronoun to use. Which is the LEAST preferred strategy?",["Use “it” as a neutral pronoun","Politely ask what pronoun they prefer","Use “they” as a neutral pronoun","Avoid using a pronoun","Use their name"],
+ "Never use “it” or “he-she” (offensive). It’s more polite to ask than guess; singular “they” and the patient’s name are acceptable."),
+L(4,"What is gender socialization?",["How a child learns society’s gender norms","A child’s biological sexual differentiation","A transgender person’s social transition","Peer pressure in adolescence","The DSM criteria for dysphoria"],
+ "Gender socialization shapes identity: a child raised as female learns she is female, etc."),
+
+// ───────── Lecture 5 — Universal Healthcare for the LGBTQIA+ Community ─────────
+T(5,"Why are individuals in the LGBTQ+ community described as medically vulnerable?",["Having to educate the provider on gender/sexuality","They have higher baseline rates of every disease","They refuse preventive care","Insurance always covers their care","They are required to disclose HIV status"],
+ "TQ: medically vulnerable because of derogatory provider interactions (less likely to seek care), fearing discrimination, and having to EDUCATE a provider on gender and/or sexuality."),
+T(5,"In the ED case, the physician recorded a transgender woman’s gender as female, then changed it back to her sex assigned at birth. What is the correct practice?",["Document current gender identity and ASAB","Document only sex assigned at birth","Document only what the physician perceives","Leave gender blank","Document “transgender” in place of gender"],
+ "TQ: accurately document current gender identity AND ASAB to support clinical processes and the patient’s unique health needs — otherwise she must explain herself at every encounter."),
+T(5,"According to the lecture, what percentage of transgender youth have attempted suicide (consequence of lack of access)?",["54%","21%","28%","19%","10%"],
+ "54% of transgender youth attempted suicide; 21% self-mutilation; >50% obtained hormones illegally/without supervision; some use self-administered silicone injections."),
+T(5,"Which statistic about transgender patients and healthcare is correct?",["19% were refused care outright","54% were refused care outright","5% postponed care","Most report no harassment","19% obtained hormones illegally"],
+ "28% postponed care (fear of discrimination), 28% harassed in a medical setting, 19% refused care because of identity."),
+T(5,"Which practice creates a welcoming environment for LGBTQIA+ patients?",["Inclusive intake forms with a write-in option","Using legal name only","Asking about surgical status at every visit","Using pejorative terms casually to build rapport","Assuming orientation from appearance"],
+ "Inclusive language, preferred name/pronouns every encounter, trust the patient to tell you what’s relevant, inclusive forms with write-in options. Avoid pejorative or mocking terms."),
+T(5,"Which screening is specifically recommended to detect HPV-related disease in MSM?",["Anal Papanicolaou smear","Mammography","Colonoscopy at 30","Serum PSA at 30","Urine NAAT for HPV"],
+ "TQ: anal smear for HPV. Certain HPV types cause anal and oral cancers — vaccinate (Gardasil) and screen."),
+L(5,"Which screening tool does the lecture list for alcohol/substance use in gay and bisexual men?",["CAGE questions","PHQ-9","HARK","AUDIT-C only","MMSE"],
+ "MSM screening: cholesterol, colon cancer, prostate, diabetes, STI (anal Pap, GC/CT, Hep B, HIV), PrEP counseling, anxiety/depression, EtOH/substance (CAGE)."),
+L(5,"For women who have sex with women, which statement about contraception is correct?",["IUDs and DMPA don’t interfere with antiretrovirals","IUDs are contraindicated in all WSW","Contraceptive counseling is unnecessary","High-risk women need no STI screening before IUD placement","DMPA reduces antiretroviral levels"],
+ "WSW: contraceptive counseling; high-risk women need HIV/STI screening before IUD placement; implants, DMPA and IUDs don’t interfere with ARVs. Plus osteoporosis and breast cancer screening."),
+L(5,"Which screening appears on the WSW list but not on the MSM list?",["Osteoporosis and breast cancer screening","Colon cancer screening","Cholesterol screening","Diabetes screening","Anxiety/depression screening"],
+ "Both lists: cholesterol, colon, diabetes, STI, PrEP, mood, substance. WSW adds breast cancer, osteoporosis and contraceptive counseling; MSM adds prostate screening."),
+L(5,"Which Healthy People 2020 goal was aimed at providers?",["Learn to ask about gender, sex and orientation","Mandate HIV testing for all LGBTQ patients","Create separate LGBTQ-only clinics","Remove sexual history from routine care","Require proof of transition for gender markers"],
+ "Two provider goals: encourage regular use of care by learning to inquire about/support gender, sex and orientation; increase culturally competent care through trainee–patient interaction."),
+
+// ───────── Lecture 6 — Transgender Care ─────────
+T(6,"How should the word “transgender” be used?",["As an adjective, not a noun","As a noun (“a transgender”)","As a verb (“transgendered”)","Only for people who had surgery","Only in legal documents"],
+ "Transgender is an adjective (“a transgender woman”). Being transgender does not depend on transition."),
+T(6,"A transgender female was assigned which sex at birth?",["Male (AMAB) — transfeminine","Female (AFAB) — transmasculine","Intersex","Female, now identifies as male","No sex assigned"],
+ "Transgender female = AMAB, transfeminine (MTF). Transgender male = AFAB, transmasculine (FTM)."),
+T(6,"What are the DSM-5 criteria for gender dysphoria?",["Marked incongruence lasting ≥6 months with ≥2 of 4 criteria","Incongruence lasting ≥1 month with ≥1 criterion","Incongruence lasting ≥12 months with all 4 criteria","Any cross-gender behavior in childhood","Desire for surgery alone"],
+ "≥6 months, ≥2 of: discord between experienced gender and sex characteristics; strong desire to change sex characteristics; strong desire to be another gender; strong desire to be treated as another gender."),
+T(6,"Which DSM change is correct?",["“Gender Identity Disorder” (DSM-IV) became “Gender Dysphoria” in DSM-5","“Gender Dysphoria” became “Gender Identity Disorder” in DSM-5","Transsexualism was added in DSM-5","Gender dysphoria was removed from the DSM","DSM-5 requires surgery for diagnosis"],
+ "GID was introduced in DSM-III (1980) under transsexualism; DSM-IV (1994) used GID; DSM-5 uses gender dysphoria — focused on the distress. The distress is largely what society makes them feel. WHO de-listed transgender as a mental disorder in ICD-11."),
+T(6,"A transgender man on testosterone asks if he still needs contraception. Best answer?",["Yes — combined hormonal methods are acceptable","No — testosterone stops ovulation completely","No — amenorrhea means he cannot conceive","Yes, but only barrier methods are allowed","Only after 5 years of testosterone"],
+ "TQ: contraception is required even with hormone therapy. Combined hormonal methods are acceptable and have little influence on masculinizing effects. Use barrier methods for STI prevention."),
+T(6,"Which statement about masculinizing (testosterone) therapy is correct?",["It prevents bone demineralization","It increases bone loss and requires bisphosphonates","It raises HDL","It needs no laboratory monitoring","It is safe in pregnancy"],
+ "TQ: testosterone prevents bone demineralization without increased CV risk; monitor lipids q3 months. Target 320–1,000 ng/dL. Absolute contraindications: pregnancy, unstable CAD, polycythemia (Hct >55%)."),
+T(6,"Which is an ABSOLUTE contraindication to testosterone therapy?",["Hematocrit >55%","Vaginal atrophy","Persistent spotting","Acne","Age over 40"],
+ "Absolute: pregnancy, unstable coronary artery disease, polycythemia vera (Hct >55%). Side effects: spotting (treat with progesterone), vaginal atrophy (lubricants)."),
+T(6,"What effect of spironolactone appears on the TQ list?",["Testicular regression","Breast regression","Increased muscle mass","Voice feminization","Increased libido"],
+ "Spironolactone = most common anti-androgen in feminizing therapy → reduced testicular volume/smaller scrotum. Monitor potassium and creatinine every 3 months in year one."),
+T(6,"Which estrogen choice is correct for feminizing therapy?",["17-β estradiol; transdermal if VTE risk","Ethinyl estradiol preferred for its potency","Conjugated equine estrogen is first-line","Oral route for smokers with VTE history","Estrogen is contraindicated in all smokers"],
+ "Ethinyl estradiol ↑ VTE risk → not indicated. Goals: estradiol <200, testosterone <55 ng/dL. Risks: VTE, hypertriglyceridemia, gallbladder/liver disease. No absolute contraindications."),
+T(6,"When should breast cancer screening begin in a transgender woman on feminizing hormones?",["After 5 years of HT or age >50","At age 40 regardless of hormones","Only if a mass is palpable","After 1 year of hormones","Never — risk is the same as cis men"],
+ "Feminizing effects: gynecomastia, fat redistribution, reduced testicular volume, reduced hair growth. Screening after 5 years of HT or >50 years."),
+T(6,"A transgender woman is frustrated that her voice has not changed after a year of estrogen. What do you recommend?",["Vocal coaching for a more “passable” feminine voice","Increase estradiol dose","Add testosterone blocker to deepen voice","Laryngeal surgery first-line","Reassure that voice will change at 2 years"],
+ "Hormones may not noticeably feminize the voice — vocal coaching may be recommended. (Testosterone DOES deepen the voice in trans men.)"),
+T(6,"You accidentally use the wrong pronoun for a patient. What should you do?",["Give a prompt and succinct apology and move on","Give an extensive apology to show you care","Ignore it to avoid awkwardness","Ask the patient to explain their identity","Document the mistake in the chart"],
+ "TQ: misgendering (intentional or accidental) → PROMPT and SUCCINCT apology. An extensive apology makes it about YOU, not the patient."),
+T(6,"What is the recommended way to learn a patient’s pronouns?",["Introduce yourself with your pronouns","Ask “what are your real pronouns?”","Assume from appearance","Ask a family member","Check the legal ID"],
+ "Do not assume pronouns; avoid asking directly — it can be unsafe to have pronouns questioned. Introduce yourself with your pronouns; let patients disclose on intake forms."),
+T(6,"What is deadnaming?",["Using the name from before transition","Using the wrong pronoun","Refusing care to a transgender patient","Changing a legal name","Using a gender-neutral pronoun"],
+ "Deadnaming may be accidental or intentional (to deny, mock or invalidate identity). Don’t ask a trans person their “real name”."),
+T(6,"According to WPATH Standards of Care, what is the correct order of medical transition?",["Mental health → hormones → real-life experience → surgery","Hormones → surgery → mental health → real-life experience","Surgery → hormones → real-life experience → counseling","Real-life experience → surgery → hormones → counseling","Mental health → surgery → hormones → real-life experience"],
+ "Step 1 address incongruity with a mental health provider; step 2 hormones under supervision; step 3 real-life experience in the affirmed role; step 4 surgery."),
+T(6,"How does “coming out” as transgender differ from coming out as lesbian, gay or bisexual?",["Disclosing after transition can feel disempowering","It is identical","Trans people must disclose at every visit","LGB coming out is always more difficult","Trans people never need to come out"],
+ "TQ: when a transgender person has transitioned and is living as their authentic self, that IS their truth; disclosing they are transgender can feel disempowering. Be patient with anyone questioning or exploring identity."),
+L(6,"Which is a feminizing genital surgery complication highlighted in the lecture?",["Stenosis and fistula after vaginoplasty","Polycythemia","Urethral lengthening failure after metoidioplasty only","Breast cancer within 1 year","Hyperkalemia"],
+ "Vaginoplasty (neovagina) requires dilation to maintain patency; complications: vaginal/urethral stenosis, fistula, erectile tissue remnant pain; pelvic floor PT. Hormones ≥6 months (ideally 2–3 years) before breast augmentation."),
+L(6,"What is a metoidioplasty?",["Releasing clitoral ligaments so it protrudes","Constructing a penis from forearm tissue","Removal of the vagina","Construction of a neovagina","Removal of the ovaries"],
+ "FTM genital options: metoidioplasty, phalloplasty (forearm, chest, pubic area or thigh tissue), urethroplasty, scrotoplasty, glansoplasty; plus hysterectomy, oophorectomy, vaginectomy. Most popular among trans men: chest reconstruction."),
+L(6,"What lesson does the Robert Eads case teach?",["Refusal of care can be deadly","Testosterone causes ovarian cancer","Hysterectomy is mandatory before testosterone","Transgender men cannot get gynecologic cancers","Top surgery prevents ovarian cancer"],
+ "Transgender man counseled he didn’t need hysterectomy/oophorectomy; presented 1996 with ovarian cancer; >12 doctors refused care; treated only in 1997; died at 53 of metastatic disease."),
+];
+
+const TQ_B = [
+// ───────── Lecture 7 — Female Sexual Dysfunction ─────────
+T(7,"What is the most common type of female sexual dysfunction?",["Hypoactive sexual desire disorder","Female sexual arousal disorder","Orgasmic disorder","Vaginismus","Dyspareunia"],
+ "TQ: HSDD is the most common FSD (~85%) and affects quality of life. ~10% primary arousal difficulties, ~5% primary orgasm difficulties. Low desire may lead to poor arousal and orgasm."),
+T(7,"How is hypoactive sexual desire disorder defined?",["Lack of sexual thoughts/interest causing personal distress","Phobic aversion to sexual contact with a partner","Inability to attain sufficient excitement despite desire","Absence of orgasm after adequate arousal","Pain with intercourse"],
+ "HSDD needs personal distress. Sexual aversion (the other desire disorder) = persistent phobic aversion to sexual contact with a partner."),
+T(7,"For which patient is Addyi (flibanserin) FDA-approved?",["Premenopausal women with acquired, generalized HSDD","Postmenopausal women with vaginal atrophy","Women with vaginismus","Men with premature ejaculation","Women with orgasmic disorder from SSRIs only"],
+ "Addyi is the first FDA-approved treatment for acquired, generalized HSDD in women who have not gone through menopause."),
+T(7,"A woman has desire but cannot attain or maintain adequate genital swelling or lubrication, causing distress. Diagnosis?",["Female sexual arousal disorder","HSDD","Orgasmic disorder","Vaginismus","Sexual aversion disorder"],
+ "Arousal disorder: persistent inability to attain/maintain sufficient excitement → decreased genital sensitivity, inadequate swelling, lack of lubrication. Desire is present."),
+T(7,"Which FDA-approved device treats female sexual arousal disorder, and how?",["EROS-CTD — increases clitoral blood flow","Vaginal dilator — stretches the introitus","Pessary — supports the uterus","Vibrating ring — delays orgasm","TENS unit — blocks pain"],
+ "EROS-CTD: clitoral suction/stimulation device → ↑ blood flow → ↑ sensitivity (also potential benefit for urinary incontinence)."),
+T(7,"Which is the definition of orgasmic disorder in women?",["Delayed or absent orgasm despite adequate arousal","Lack of interest in sex causing distress","Genital pain during intercourse","Involuntary spasm on penetration","Phobic aversion to sexual contact"],
+ "Orgasmic disorder: desire and blood flow are adequate, but orgasm is delayed/absent → distress."),
+T(7,"Dyspareunia is defined as:",["Genital pain with intercourse","Involuntary vaginal spasm on penetration","Genital pain from non-coital stimulation","Lack of lubrication","Pelvic pain unrelated to sex"],
+ "Pain disorders: dyspareunia (pain with intercourse), vaginismus (involuntary spasm interfering with penetration), noncoital pain (from noncoital stimulation, e.g., scars)."),
+T(7,"A woman has involuntary painful contraction of the vaginal muscles whenever penetration is attempted. Treatment emphasized in the TQs?",["Myofascial release","Estrogen cream","Addyi","EROS-CTD","Bupropion"],
+ "Vaginismus = involuntary spasm interfering with penetration → treat with myofascial release."),
+T(7,"A woman reports genital pain triggered by noncoital sexual stimulation near an old episiotomy scar. Which pain disorder?",["Noncoital pain disorder","Dyspareunia","Vaginismus","Vulvodynia from HSDD","Arousal disorder"],
+ "Noncoital pain = recurrent genital pain induced by noncoital sexual stimulation."),
+T(7,"A 58-year-old postmenopausal woman now has pain with intercourse; her partner “hits the end.” Exam shows a short vagina with thin, dry epithelium. Treatment?",["Vaginal estrogen cream","Addyi","Myofascial release","Start/stop technique","Switch SSRI to bupropion"],
+ "Hypoestrogenism: shortening and loss of elasticity of the vagina, thinning epithelium, diminished secretions, ↑ pH, ↓ blood flow → pain. Give estrogen."),
+T(7,"Which urogenital change is caused by estrogen deficiency after menopause?",["Increased vaginal pH","Lengthening of the vagina","Increased secretions","Thickened epithelium","Increased peripheral blood flow"],
+ "Changes: shortening/loss of elasticity, diminished secretions, INCREASED pH, thinning epithelium, reduced blood flow and nerve transmission, sleep and mood disruption. Estradiol <50 pg/mL → dryness, dyspareunia, burning."),
+T(7,"A woman on an SSRI for depression develops low desire. Which antidepressant switch is associated with increased libido?",["Bupropion","Paroxetine","Sertraline","Trazodone","Lithium"],
+ "SSRIs can cause any type of sexual dysfunction. Change the antidepressant — bupropion HCl ↑ libido. (Trazodone, lithium, benzodiazepines, TCAs, MAOIs are on the culprit lists.)"),
+T(7,"Per the TQ notes, which behavioral treatment is suggested for hypoactive sexual desire?",["Scheduled sexual relations","Complete abstinence for 3 months","Start/stop technique","Sensate focus with squeeze technique","Myofascial release"],
+ "TQ: have scheduled relations whether or not you feel like it — desire may develop (consistent with Basson: arousal can precede desire). Women emphasize emotional intimacy; men physical."),
+T(7,"What does the FDA consider the research gold standard for measuring female sexual function?",["“Satisfying sexual events”","Number of orgasms per month","Serum testosterone","Frequency of intercourse","Vaginal blood flow"],
+ "Normal female function is a circular pathway (desire, arousal, orgasm, satisfaction); gold standard = satisfying sexual events."),
+T(7,"In the National Health and Social Life Survey, how common was sexual dysfunction?",["43% of women vs 31% of men","31% of women vs 43% of men","10% of women vs 5% of men","85% of women vs 50% of men","Equal in both sexes"],
+ "NHSLS (Laumann): 43% women vs 31% men; 32% of women reported months-long lack of interest. Low desire correlates with low physical/emotional satisfaction and low general happiness."),
+L(7,"Which hormonal change is linked to decreased sexual function after bilateral oophorectomy?",["A dramatic fall in testosterone","A rise in estradiol","A rise in testosterone","No hormonal change","Rise in prolactin only"],
+ "Women at 40 have about half the testosterone of 20-year-olds; bilateral oophorectomy causes dramatic drops. Androgen insufficiency: ↓ well-being, fatigue, ↓ libido, bone loss, ↓ muscle strength, cognitive changes."),
+
+// ───────── Lecture 8 — Male Sexual Dysfunction ─────────
+T(8,"A 16-year-old has testicular ache, suprapubic pressure, frequency and slight dysuria. Urinalysis and seminal fluid are negative for bacteria; he reports heavy petting without orgasm. Diagnosis?",["Male pelvic congestion syndrome","Acute cystitis","Testicular torsion","Chlamydial urethritis","Priapism"],
+ "TQ: young boy with UTI symptoms but no bacteria = male pelvic congestion (“blue balls/stone ache”). Unrelieved arousal → venous dilation → vascular congestion → ↑ organ pressure. Dx: negative UA/semen, prostatic tenderness/enlargement, possible hematospermia."),
+T(8,"Why does lifting a heavy object relieve male pelvic congestion syndrome?",["It shunts splanchnic blood to skeletal muscle","It causes ejaculation","It increases venous return to the pelvis","It triggers a sympathetic erection","It contracts the cremaster to drain the testes"],
+ "Lift a car or desk for 3–4 seconds → relief in 15–30 seconds via shunting blood from splanchnic to skeletal circulation. Long-term: restructure habits (masturbation, intercourse, prostatic massage)."),
+T(8,"Which is a predisposition to male pelvic congestion syndrome?",["Coitus interruptus","Regular intercourse to completion","Daily masturbation","SSRI use","Hypothyroidism"],
+ "Predispositions: coitus interruptus, prolonged abstinence, heavy petting without orgasm."),
+T(8,"What is the vast-majority cause of premature ejaculation?",["Psychologic factors such as anxiety","Prostatitis","Multiple sclerosis","Low TSH","Penile hypersensitivity from circumcision"],
+ "Causes: hormonal (oxytocin, TSH, LH, prolactin; low serotonin/dopamine), physiologic (prostatitis, MS), psychologic = 90–95%. PE is heavily associated with anxiety."),
+T(8,"Which history is CONSISTENTLY found in men with premature ejaculation?",["Early “hurry up” sexual experiences","A specific religious background","Strict parental patterns","A particular masturbatory history","Prior prostate surgery"],
+ "Do NOT find consistent background, parental, religious or masturbatory history. DO find hurry-up early experiences (back seat of a car, parents’ home, drive-in, first experience with a prostitute). Also ↑ with withdrawal as contraception."),
+T(8,"Which is one of the lecture’s definitions of when ejaculation is “premature”?",["When the couple decides there is a problem","Ejaculation within 10 minutes","Any ejaculation before the female partner’s orgasm","Ejaculation after 30 minutes","Only when the man has erectile dysfunction"],
+ "Definitions: can’t delay to allow female orgasm 50% of the time; not held back 60 s after penetration; loss of voluntary control; overly concerned with control; when the couple decides there is a problem. APA: ~1-minute cutoff + ejaculation before desired + significant distress."),
+T(8,"Match the ejaculation latencies.",["Normal 5–10 min; premature <1 min; delayed 30–50 min","Normal 1–2 min; premature <30 s; delayed >10 min","Normal 15–20 min; premature <5 min; delayed >60 min","Normal 5–10 min; premature <3 min; delayed >15 min","Normal 2–5 min; premature <1 min; delayed >20 min"],
+ "Normal 5–10 min post penetration; premature often <1 min (or before penetration); delayed 30–50 min with ejaculation only after great effort."),
+T(8,"What is the focus of therapy for premature ejaculation?",["Neutralize fear of failure and judgment","Teach the man how to achieve an erection","Start an FDA-approved PE drug","Recommend abstinence","Surgical desensitization"],
+ "DO NOT focus on symptoms; the male does NOT need to be taught to have an erection. Goal: erection sufficient for intromission and intercourse to the couple’s satisfaction."),
+T(8,"In the start/stop (squeeze) technique, what does the partner do when ejaculation feels inevitable?",["Squeezes below the coronal ridge for 3–4 s","Stops all contact for 10 minutes","Applies lidocaine cream","Squeezes the base of the scrotum for 1 minute","Switches immediately to intercourse"],
+ "Premise: the female pleases the male in non-intercourse activities, shifting focus to her as the source of pleasure. Progression: manual → oral → female superior without thrusting → side to side → missionary → completion. ~2–3 months; nearly 100% success."),
+T(8,"Which statement about drug therapy for premature ejaculation is correct?",["No drug is FDA-approved; SSRIs are used off-label","Dapoxetine is FDA-approved first-line","PDE-5 inhibitors are FDA-approved for PE","SSRIs work within 1 hour for all men","Testosterone is first-line"],
+ "SSRIs delay ejaculation (adjunct while practicing start/stop; 5–10 days to 3 weeks). Dapoxetine = SSRI developed specifically for PE (↑ ejaculatory latency in trials). Others: clomipramine, tramadol, PDE-5i, Provigil, silodosin; lidocaine-prilocaine (EMLA); climax-control condoms; masturbation 1–2 h before."),
+T(8,"Which is the most common DRUG cause of delayed ejaculation?",["SSRIs (antidepressants)","Beta blockers","PDE-5 inhibitors","Testosterone","Alpha-1 agonists"],
+ "Delayed ejaculation (ejaculatory overcontrol/anejaculation): rare, 1–4%. Physiologic: diabetes, parkinsonism, nervous system disease. Drug: SSRIs most common. Psychologic: 95%."),
+T(8,"What is the usual psychologic source of delayed ejaculation?",["He sees his partner as a threat to his virility","Fear of pregnancy in his partner","Hurry-up early sexual experiences","Sexual aversion to being touched","Excess arousal before penetration"],
+ "Treatment goal: change view of the partner from a threat to a source of pleasure — counseling + start/stop (sensate focus variation). Nearly 100% successful."),
+L(8,"A hard-driving young professional works long hours and socializes late; he reports a persistent absence of interest in sex with no organic cause. Diagnosis?",["Inhibited sexual desire syndrome","Premature ejaculation","Male pelvic congestion syndrome","Delayed ejaculation","Hypogonadotropic hypogonadism"],
+ "Inhibited sexual desire: ~20% of population; may be self-protective or a response to sexual dysfunction. Rule out physical causes; do NOT give glib reassurance (“have a few drinks”); couple must physically get away from work together."),
+L(8,"Which drug is on the list of drugs that sometimes lower libido?",["Spironolactone","Bupropion","Sildenafil","Testosterone","Flibanserin"],
+ "Drugs: alcohol, marijuana, reserpine, barbiturates, MAOIs, spironolactone, clofibrate, phenothiazines, antihistamines, phenytoin, propranolol, SSRIs."),
+
+// ───────── Lecture 9 — Paraphilic Disorders ─────────
+T(9,"What does the term paraphilia mean?",["“Next to love”","“Love of pain”","“Fear of love”","Attraction to children","Attraction to objects only"],
+ "Greek para = next to, philia = love. Previously called sexual perversion/deviation. Most people with atypical interests do NOT have a mental disorder."),
+T(9,"Which is required for a DSM-5 paraphilic DISORDER?",["Personal distress, or harm to or non-consent of another","Any atypical sexual interest at all","A criminal conviction for the behavior","Onset of the interest before puberty","Use of an object during sexual activity"],
+ "Line between interest and disorder: great personal distress or inability to function (or harm/non-consent of another). Most require ≥6 months and impaired social functioning."),
+T(9,"Which paraphilic disorders are marked as illegal activities?",["Voyeuristic, exhibitionistic, frotteuristic, pedophilic","Fetishistic and transvestic disorders","Sexual masochism and sadism","BDSM and fetishistic disorder","All eight DSM paraphilic disorders"],
+ "Starred (illegal): voyeuristic, exhibitionistic, frotteuristic, pedophilic (+ some unspecified)."),
+T(9,"Which statement about voyeuristic disorder is correct?",["It is the most common law-breaking sexual behavior","It has no association with exhibitionism","Onset is usually in middle age","Antiandrogens are first-line","It requires the patient to admit the behavior"],
+ "Voyeur: onset adolescence; comorbid hypersexuality, exhibitionism, OCD, mood disorders; healthier (less alcohol/drugs, higher SES); dx even if denied when evidence exists; tx SSRIs + psychotherapy."),
+T(9,"Which paraphilic disorder has one of the highest recidivism rates, with 20–50% re-arrested?",["Exhibitionistic disorder","Voyeuristic disorder","Fetishistic disorder","Transvestic disorder","Sexual masochism disorder"],
+ "Exhibitionism: uncontrollable urge to expose genitals to non-consenting people, no further contact. History of substance abuse and extreme shyness in adolescence; most married (dysfunctional). Tx SSRIs, antiandrogens, limit drugs/alcohol/internet/nicotine/caffeine."),
+T(9,"What are the diagnostic thresholds for frotteuristic disorder?",["Urges ≥6 months and ≥3 occasions","Urges ≥1 month and one occasion","Urges ≥12 months only with arrest","Any single touching episode","Urges ≥6 months only if acted upon"],
+ "TQ: thoughts/urges ≥6 months + recurrent touching on ≥3 occasions. Dx can be made without acting if thoughts cause significant distress. Far more common in men (against women)."),
+T(9,"Full remission of a paraphilic disorder (e.g., frotteuristic) requires:",["Urges not acted on for 5 years","Six months without urges","One year of SSRI therapy","A negative polygraph","Marriage"],
+ "TQ: full remission = not acted upon (and no distress/impairment) for a minimum of 5 years."),
+T(9,"Which criteria define pedophilic disorder?",["Over 16 and ≥5 years older than the child","Individual over 18 and 2 years older","Any adult attracted to adolescents","Individual over 21 and 10 years older","Any person who views child imagery once"],
+ "TQ: >16 years old and ≥5 years older than the victim, with arousing fantasies/urges/behaviors toward prepubescent children. Onset usually at puberty — “self-discovered, not chosen.”"),
+T(9,"What is the treatment for pedophilic disorder per the lecture?",["No effective treatment","SSRIs are curative","Psychotherapy alone","Antiandrogens are curative","Estrogen therapy"],
+ "No treatment; very high recidivism; castration may not work; long-term incarceration under Sexually Violent Predator laws in >20 states (Kansas v. Hendricks). Having the attraction is not illegal — acting on it is."),
+T(9,"Which brain finding has been associated with pedophilic disorder?",["Lower white matter volume","Enlarged amygdala","Increased hypothalamic activity to adult images","Pituitary adenoma","Normal imaging in all cases"],
+ "Imaging since 2002: altered structure/function, lower white matter volume, reduced hypothalamic activity when viewing adult pictures."),
+T(9,"Masochistic behavior is seen at higher prevalence in which group?",["Lesbian and bisexual women","Heterosexual men","Adolescent boys","Older adults","Gay men"],
+ "TQ: masochism ↑ in lesbian and bisexual women. Average onset 19.3 years (some don’t discover until middle age). Pain is in the context of pleasure (“in love, not in abuse”); a hired dominatrix is not necessarily a sadist."),
+T(9,"What differentiates sexual sadism disorder from others who commit sexually sadistic acts?",["Arousal by the injury itself vs by resistance","Sadism disorder requires a non-consenting partner","Others committing acts always have the disorder","Sadism disorder never involves consenting partners","There is no difference"],
+ "Sadism: arousal from inflicting physical/psychological pain, ≥6 months, distress/impairment. Mild consensual spanking/scratching = normal experimentation."),
+T(9,"Which statement about BDSM is correct?",["It is a consensual subculture, not in DSM-5","It is a DSM-5 paraphilic disorder","It is illegal in all states","It always involves sadism disorder","It requires antiandrogen therapy"],
+ "BDSM = consensual roles without guilt/shame/negative emotions. WHO ICD-11 (2018) removed sadomasochism, fetishism and transvestic fetishism as psychiatric disorders."),
+T(9,"Which treatment is used for fetishistic disorder?",["CBT and anti-androgens","SSRIs first-line","Estrogen","No treatment exists","Surgery"],
+ "Fetishistic: non-living objects or specific non-genital body parts; disorder only with debilitating anxiety/disruption. Origins: fear of castration (Freud), displacement theory (unrequited parental love), seeing inappropriate sexual behavior, sexual abuse."),
+L(9,"Which statement about transvestic disorder is correct?",["It is rare and almost exclusively male","Common in gay men and transsexuals","Equal in men and women","Synonymous with being transgender","Requires no distress for diagnosis"],
+ "Transvestic disorder: sexually arousing cross-dressing with distress ≥6 months. Comorbid autogynephilia, fetishism, masochism, autoerotic asphyxiation, OCD. Tx: antidepressants (serotonergic) + antiandrogens. “Transvestite” is outdated — “cross dresser.”"),
+
+// ───────── Lecture 10 — Sexual Violence & Trauma-Informed Care ─────────
+T(10,"Which relationship qualifies as domestic violence under the legal definition?",["A cohabiting intimate partner","A stranger","A co-worker with no relationship","A neighbor","An acquaintance at a party"],
+ "Domestic violence: current/former spouse or intimate partner, shares a child, cohabiting/cohabited as a spouse or partner, or similarly situated. Dating violence = social relationship of a romantic/intimate nature."),
+T(10,"What is the most lethal form of domestic violence?",["Strangulation","Blunt trauma to the head","Stab wounds","Burns","Economic abuse"],
+ "TQ: strangulation — death may occur in minutes and there may be no visible injury. ~10% of US violent deaths. Signs: petechial hemorrhage, hoarseness/raspy voice, sore throat, loss of bodily-function control."),
+T(10,"How much pressure will occlude the carotid arteries?",["5–6 lb psi","33 lb psi","11 lb psi","50 lb psi","1 lb psi"],
+ "Carotids: 5–6 psi. Trachea: 33 psi (more than opening a soda, less than a good handshake)."),
+T(10,"Which statement about rape is a FACT rather than a myth?",["About 80% of rapes are committed by someone the victim knows","Most rapes are committed by strangers","False reports are very common (>50%)","Victims are always hysterical","Victims who can’t recall events in order are lying"],
+ "Facts: 80% by a known person; reactions vary (shock, denial, withdrawal, anger, indifference); most assaults go unreported; false reports 2–10% (like other crimes); trauma changes memory storage."),
+T(10,"What is the SANE program?",["Specially trained victim-centered examiners","A police interrogation protocol for victims","A mandatory abuse-reporting hotline","A psychiatric admission pathway","A crisis shelter network"],
+ "TQ: SANE (Sexual Assault Nurse Examiner) — victim-centered exams that increase the chance evidence aids prosecution. Key issues: coordinated community approach, victim-centered care, informed consent & confidentiality, reporting, payment under VAWA, timing/kit/supplies."),
+T(10,"Who pays for a SANE exam?",["VAWA covers it","The victim’s insurance","The suspect","The hospital charity fund only","The police department"],
+ "Payment for the exam falls under VAWA; exam, evidence collection and care are covered."),
+T(10,"What is the FIRST step of a SANE exam?",["Triage of immediate medical needs","Evidence collection kit","Photographs","Head-to-toe exam","Court appearance scheduling"],
+ "SANE steps: triage/immediate needs → medical history → head-to-toe exam (internal vagina/mouth/anus; blood, hair, nail scrapings, swabs) → drug/alcohol and STI tests → documentation incl. photos, specimens, clothing → pregnancy risk/care → discharge & follow-up → court appearances."),
+T(10,"Which recommendation for examining a sexual assault survivor appears on the TQ list?",["Ask permission before touching","Complete the exam quickly to limit distress","Have the partner stay to comfort the patient","Ask why they didn’t fight back","Skip explanations to avoid re-traumatizing"],
+ "Greet by preferred name, introduce yourself and explain your role, be calm, avoid victim blaming, don’t hurry — explain each step and ask permission before touching, give follow-up info and resources, schedule follow-up."),
+T(10,"Trauma-informed care shifts the clinical question from ___ to ___.",["“What’s wrong with you?” to “What happened to you?”","“What happened?” to “Who did it?”","“How do you feel?” to “What do you need?”","“Why now?” to “Why you?”","“Are you safe?” to “Will you report?”"],
+ "Holistic approach considering past and present life situation; recognizes signs and impact of trauma; avoids re-traumatization. “The person is your patient, the body is a crime scene.”"),
+T(10,"Which group has higher rates of sexual/intimate partner violence per the CDC data in this lecture?",["LGBTQ+ individuals","Straight men","Older adults only","Married heterosexual couples","No group differences exist"],
+ "TQ: higher violence in the LGBTQ+ community — 44% lesbians, 61% bisexual women (vs 35% straight women) for IPV; 47% of trans people sexually assaulted. US: 1 in 6 women, 1 in 13 men."),
+T(10,"Which is a long-term health effect of sexual assault/IPV, even without physical injury?",["70% more likely to have heart disease","Lower rates of smoking","Decreased stroke risk","Improved asthma control","No measurable long-term effect"],
+ "60% more asthma, 70% more heart disease, 80% more stroke, 2× smoking, 2× depression and headaches."),
+L(10,"Under the FBI definition, what is “intimidation”?",["Threats causing fear of harm, incl. stalking","An attack causing broken bones","Sexual intercourse under the age of consent","Touching private parts for gratification","Oral or anal intercourse without consent"],
+ "Simple assault = attack without weapon or severe injury. Fondling = touching private parts for gratification without consent. Statutory rape = under age of consent. Sodomy = non-consensual oral/anal intercourse."),
+L(10,"In Florida law, domestic battery by strangulation is classified as:",["Felony battery","A misdemeanor assault","Simple assault","Not a crime without visible injury","Intimidation"],
+ "Florida 784.041: felony battery includes domestic battery by strangulation (impeding breathing or circulation of a family/household member or dating partner)."),
+
+// ───────── Lecture 11 — Human Trafficking ─────────
+T(11,"Which tactic is described as the MAIN tool traffickers use to control victims?",["Intimidation/threat","Paying fair wages","Providing identification documents","Encouraging healthcare visits","Allowing free communication"],
+ "TQ: intimidation is the main tool, along with debt bondage and other manipulation. Methods: ISOLATION (from family/public), CONTROL (documents, money, debt bondage), INTIMIDATION/THREAT."),
+T(11,"What is debt bondage?",["Forced work to repay a manipulated debt","A legal loan contract","Paying a smuggler once","Garnishing wages after a court order","Owing money to a hospital"],
+ "Traffickers use violence, threats, deception, debt bondage and other tactics to force commercial sex or labor against the victim’s will."),
+T(11,"Which is a listed risk factor for becoming a trafficking victim?",["Extreme poverty","High educational attainment","Stable family","Citizenship","Being employed by the government"],
+ "Risk factors: extreme poverty, minimal education, history of abuse/family instability, disability, marginalized gender/ethnic/cultural group. Men more often labor; women more often sex trafficking."),
+T(11,"What is the MOST common clue of human trafficking in a clinical setting?",["A companion in control of the patient","Multiple tattoos on the body","Paying with a credit card","Bringing many personal possessions","Asking staff many questions"],
+ "The controlling companion completes paperwork and communicates on the patient’s behalf. Other clues: cash/no insurance, no ID, few possessions, can’t speak for self, flat affect, disoriented to place/time."),
+T(11,"You suspect a patient is being trafficked. What is your goal on this first visit?",["Build rapport; interview her alone","Call the police immediately","Confront the companion","Refuse to treat until she discloses","Report to immigration"],
+ "Don’t aim to rescue or force disclosure; the victim is your patient. Interview privately, use a professional interpreter, offer provider-gender choice, explain confidentiality and reporting laws."),
+T(11,"A competent adult patient discloses she is being trafficked but declines help. What is required?",["No report without her consent","Mandatory police report","Report to social services without consent","Involuntary admission","Report to her employer"],
+ "Clinicians are NOT required to report competent adult victims without consent and should NOT involve law enforcement/social services without informed consent. Minors or people with disabilities → mandatory reporting in most states. Life-threatening emergency → 911."),
+T(11,"Which approach is the first fundamental principle for caring for trafficked patients?",["Trauma-informed, culturally sensitive care","A law-enforcement-first approach","Immediate rescue from the trafficker","Insurance verification before care","Disclosure to the family first"],
+ "Four principles: (1) trauma-informed, resilience-oriented, human-rights-focused, culturally sensitive; (2) seek advice from experienced colleagues; (3) partner with advocates/social services; (4) self-directed education."),
+T(11,"Which is a component of trauma-informed care in this lecture?",["Actively resists re-traumatization","Requires full disclosure before treatment","Focuses only on physical injuries","Avoids discussing recovery","Relies on law enforcement interviews"],
+ "Realize impact/paths to recovery; recognize signs; respond by integrating trauma knowledge into policy; resist re-traumatization; address trauma-related symptoms (substance abuse, depression, eating disorders, anxiety)."),
+L(11,"Which history-taking approach is recommended when trafficking is suspected?",["Ask indirect questions with the patient alone","Ask direct accusatory questions in front of the companion","Avoid documenting to protect the patient","Photograph injuries without permission","Interview the companion first"],
+ "Sample questions: Has your ID been taken? Has anyone threatened your family? Do you need permission to eat, sleep, use the restroom? Can you come and go? Photos only with permission; the record serves medical AND legal purposes."),
+L(11,"When did human trafficking become a federal crime in the US?",["2000 — Trafficking Victims Protection Act","1964 — Civil Rights Act","1994 — VAWA","2014 — Florida Statewide Council","2019 — Florida physician mandate"],
+ "Before 2000 no federal law protected victims. Florida: Statewide Council (2014); all licensed physicians must take a 1-hour trafficking course (mandated 2019, by Jan 2021)."),
+L(11,"Which statistic about trafficking survivors and healthcare is correct?",["88% saw a provider while trafficked","10% saw a provider while trafficked","Most encounters were at dental offices","Providers are well prepared to identify victims","50% of victims are trapped in forced labor"],
+ "Global: ~40.3 million victims, 81% forced labor, 25% children, $150 billion industry. US ranked with Mexico and the Philippines among worst places (2018); most cases CA, TX, FL."),
+
+// ───────── Lecture 12 — Gender Equality: Law & Policy ─────────
+T(12,"Which law protects students from sex discrimination in federally funded education programs?",["Title IX","Title VII","14th Amendment","19th Amendment","Equal Pay Act"],
+ "Title IX (1972) = school. Title VII (Civil Rights Act 1964) = employment (race, color, religion, sex, national origin)."),
+T(12,"The 19th Amendment did what?",["Barred denial of voting rights on account of sex","Granted equal protection to all persons","Prohibited employment discrimination","Protected students from discrimination","Funded rape kit testing"],
+ "19th (1920) = voting rights; 14th (1868) = equal protection."),
+T(12,"What is the purpose of the Violence Against Women Act (VAWA)?",["Aid victims of sexual violence","Protect voting rights","Prohibit pregnancy discrimination at work","Require abortion parental consent","Regulate gender-affirming care"],
+ "VAWA passed 1994; reauthorized 2000, 2005, 2013, 2022. Enacted Fairness for Rape Kit Backlog Survivors Act; enhanced SANE training; pays for SANE exams."),
+T(12,"Which Florida law prohibits sex-reassignment prescriptions or procedures for minors and bars state funds?",["CS/SB 254 — Treatments for Sex Reassignment (2023)","CS/SB 1580 — Protections of Medical Conscience","Parental Notice of and Consent for Abortion Act","Title IX","Bostock v. Clayton County"],
+ "SB 254 (May 2023): prohibits for minors, impacts ability to prescribe for adults, no state funds. SB 1580 (July 2023): providers/facilities may refuse service on moral, ethical or religious grounds."),
+T(12,"Florida’s “Protections of Medical Conscience” law allows what?",["Providers to refuse service on moral grounds","Minors to consent to abortion","Mandatory gender-affirming care coverage","Employees to sue for orientation discrimination","Free SANE exams"],
+ "CS/SB 1580, effective July 1, 2023."),
+T(12,"Which is an example of sexual harassment listed in the lecture?",["Quid pro quo harassment","Discomfort with a colleague’s opinion","Gender-neutral dress codes","Pay equity audits","Bystander training"],
+ "Examples: quid pro quo (“if you do this, I’ll do that”), unwanted sexual advances, requests for sexual favors, physical and non-verbal harassment, sexual violence, pregnancy discrimination. Sexism: institutional, interpersonal, unconscious."),
+T(12,"Order the spectrum of sex-based misconduct from least to most severe.",["Problematic → risky → illegal","Risky → problematic → illegal","Illegal → risky → problematic","Inappropriate → borderline → illegal","Problematic → illegal → risky"],
+ "Problematic (unlikely to have consequences) → risky (consequences in social groups/workplace/academia) → illegal (likely arrest/prosecution if reported). Recognition rises left→right; frequency falls."),
+T(12,"Where on the spectrum do stalking, non-consensual physical contact and sexual violence fall?",["Illegal","Risky","Problematic","Inappropriate","Not misconduct"],
+ "Illegal: stalking, non-consensual physical contact, sexual violence — high recognition, low frequency. Problematic: gendered language, homophobic/sexist remarks, undesired flirtation. Risky: quid pro quo, sexually graphic personal disclosures."),
+T(12,"A partner apologizes tearfully, promises to change and insists the patient “remembers it wrong.” Which phase of the cycle of abuse?",["Honeymoon phase","Tension-building period","Violent episode","Resolution phase","Plateau phase"],
+ "TQ: honeymoon = remorse, promises to change, GASLIGHTING. Tension-building = verbal abuse, irritability, controlling/possessive, “walking on eggshells.” Violent episode = irrational anger, violence, threats. Violence usually escalates as the cycle repeats."),
+T(12,"A patient says she is constantly “walking on eggshells” because her partner is irritable and controlling. Which phase?",["Tension-building period","Honeymoon phase","Violent episode","Reconciliation","Calm phase"],
+ "Tension-building period."),
+T(12,"What impact of sexual harassment in healthcare settings appears on the TQ list?",["Increased anxiety and depression","Improved staff retention","Increased productivity","Better patient care","Reduced alcohol use"],
+ "Impacts: ↑ anxiety, depression, alcohol/substance abuse, high staff turnover, ↓ productivity/engagement, decline in patient care. (Alcohol also plays a role in sexual abuse.)"),
+T(12,"On the Power & Control wheel, smashing things, destroying property, abusing pets and threatening looks/gestures are examples of:",["Using intimidation","Using economic abuse","Using isolation","Minimizing, denying and blaming","Using children"],
+ "Final notes: Power & Control — using coercion and INTIMIDATION (making her afraid with looks, actions, gestures, smashing things, destroying property, abusing pets)."),
+L(12,"Which Supreme Court case held that employees are protected from discrimination because of sexual orientation or gender identity?",["Bostock v. Clayton County (2020)","Dobbs v. Jackson (2022)","Kansas v. Hendricks","Braidwood v. Becerra","Roe v. Wade"],
+ "Bostock (2020) — Title VII covers orientation and gender identity. Dobbs (2022) overturned Roe. Braidwood (2023) limited preventive coverage incl. PrEP."),
+L(12,"Under Florida’s Parental Notice of and Consent for Abortion Act, which is an exception to notarized parental consent for a minor?",["The minor is or has been married","The minor is 17","The minor’s partner consents","The minor lives with a grandparent","The minor has a job"],
+ "Exceptions (documented): medical emergency certified by the attending, judicial bypass/emancipation, minor has a dependent minor child, minor is or was married."),
+L(12,"What proportion of women and men are affected by intimate partner violence per the CDC (Lecture 12)?",["About 1 in 4 women and 1 in 10 men","1 in 2 women and 1 in 4 men","1 in 20 women and 1 in 50 men","Equal in men and women","1 in 100 of each"],
+ "IPV: physical/sexual violence, stalking and psychological aggression by a current or former partner; occurs in heterosexual and same-sex relationships. Screening tools: HARK, PVS, WAST."),
+];
+function T(lec,stem,opts,exp){return{src:"T",lec,stem,opts,ans:0,exp};}
+function L(lec,stem,opts,exp){return{src:"L",lec,stem,opts,ans:0,exp};}
+
+</script>
+<script>
+(function(){
+"use strict";
+const KEY="hsx_site_v1";
+const LECS={1:"The Foundation of Human Sexuality",2:"Expressions of Sexuality",3:"The Human Sexual Response",4:"Gender Roles & the Gender Spectrum",5:"Universal Healthcare: LGBTQIA+",6:"Transgender Care",7:"Sexual Dysfunction in Females",8:"Sexual Dysfunction in Males",9:"Paraphilic Disorders",10:"Sexual Violence & Trauma-Informed Care",11:"Human Trafficking",12:"Gender Equality: Law & Policy"};
+const SRC={P:"Packet",T:"TQ",L:"Lecture"};
+
+// ── question bank ──
+const counters={};
+const TQ=[].concat(TQ_A,TQ_B).map(q=>{counters[q.lec]=(counters[q.lec]||0)+1;q.id=q.src+q.lec+"."+counters[q.lec];q.num=counters[q.lec];return q;});
+const ALL=PACKET.concat(TQ);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function shuffled(arr,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ALL.forEach(q=>{q.order=q.fixed?q.opts.map((_,i)=>i):shuffled(q.opts.map((_,i)=>i),hash(q.id));});
+
+const VIEWS={
+  packet:{pill:"Question packet",sub:"The 39 packet questions in packet order, A–E as written. Click an answer to check it.",pool:()=>PACKET},
+  tq:{pill:"TQ questions",sub:"Every TQ bullet from the three TQ files, plus lecture questions where the TQs were thin (tagged Lecture).",pool:()=>TQ},
+  mix:{pill:"Mixed practice",sub:"Packet, TQ and lecture questions shuffled together.",pool:()=>ALL}
+};
+
+// ── state ──
+const DEF={view:"guide",step:0,done:{},ans:{},lec:{packet:"all",tq:"all",mix:"all"},status:{packet:"all",tq:"all",mix:"all"},mixSeed:1,dark:false,allMode:false};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=Object.assign({},DEF);}
+S.lec=Object.assign({},DEF.lec,S.lec);S.status=Object.assign({},DEF.status,S.status);
+if(typeof S.dark!=="boolean")S.dark=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const status=q=>{const a=S.ans[q.id];return a===undefined?"new":a===q.ans?"right":"wrong";};
+function tally(pool){let r=0,w=0;pool.forEach(q=>{const s=status(q);if(s==="right")r++;else if(s==="wrong")w++;});return{r,w,n:pool.length,a:r+w};}
+
+// ── theme ──
+function applyTheme(){document.body.classList.toggle("dark",S.dark);$("#themeBtn").textContent=S.dark?"☀":"☾";}
+$("#themeBtn").onclick=()=>{S.dark=!S.dark;save();applyTheme();};
+
+// ── header ──
+function renderHeader(){
+  const t=tally(ALL);
+  const bars=$("#hmeter").children;bars[0].style.width=(t.r/t.n*100)+"%";bars[1].style.width=(t.w/t.n*100)+"%";
+  $("#hstats").innerHTML=`<b>${Math.round(t.a/t.n*100)}% complete</b> <span class="dim">${t.a} / ${t.n}</span>${t.a?` · <b>${Math.round(t.r/t.a*100)}%</b> <span class="dim">correct</span>`:""}`;
+  $("#missedN").textContent=t.w;
+  const missedOn=S.view==="mix"&&S.status.mix==="missed"&&S.lec.mix==="all";
+  $("#missedBtn").classList.toggle("on",missedOn);
+  document.querySelectorAll("#tabs .hexam").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view&&!missedOn));
+}
+$("#missedBtn").onclick=()=>{S.lec.mix="all";S.status.mix="missed";go("mix");};
+
+// ── left rail ──
+const steps=[...document.querySelectorAll("#steps .step")];
+document.querySelectorAll("#steps .tbl").forEach(t=>{const w=document.createElement("div");w.className="tblwrap";t.parentNode.insertBefore(w,t);w.appendChild(t);});
+function renderModes(){
+  const d=steps.filter((_,i)=>S.done[i]).length;
+  const sub=v=>{const t=tally(VIEWS[v].pool());return `${t.n} questions · ${t.a} answered`;};
+  const M=[["guide","m-guide","Study Guide",`walkthrough · ${d} of ${steps.length} stops done`],
+           ["packet","m-packet","Question Packet",sub("packet")],
+           ["tq","m-tq","TQ Questions",sub("tq")],
+           ["mix","m-mix","Mixed Practice","everything, shuffled"]];
+  $("#modes").innerHTML=M.map(([v,c,t,s])=>`<button class="mode ${c} ${S.view===v?"on":""}" data-v="${v}"><span class="body"><span class="t">${t}</span><span class="s">${esc(s)}</span></span><span class="chev">›</span></button>`).join("");
+  $("#modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{if(b.dataset.v==="mix"&&S.status.mix==="missed")S.status.mix="all";go(b.dataset.v);});
+}
+function lecRow({num,ttl,active,bar,acc,accCls,qn,attr}){
+  return `<button class="lecrow ${active?"active":""}" ${attr}><span class="num">${num}</span><span class="mid"><span class="ttl">${esc(ttl)}</span>${bar!==null?`<span class="bar">${bar}</span>`:""}</span><span class="pct"><span class="acc ${accCls||""}">${acc}</span><span class="qn">${qn}</span></span></button>`;
+}
+function barHTML(t){return t.n?`<i class="r" style="width:${t.r/t.n*100}%"></i><i class="w" style="width:${t.w/t.n*100}%"></i>`:"";}
+function accTxt(t){if(!t.a)return["—",""];const p=Math.round(t.r/t.a*100);return[p+"%",p>=70?"ok":"bad"];}
+function renderLecs(){
+  let h="";
+  if(S.view==="guide"){
+    $("#lecLabel").textContent="Guide · 14 stops";
+    steps.forEach((el,i)=>{
+      const lec=+el.dataset.lec;const isLec=lec>=1&&lec<=12;
+      const ttl=isLec?LECS[lec]:(i===0?"How to use this guide":"Rapid Review");
+      const t=isLec?tally(ALL.filter(q=>q.lec===lec)):null;
+      if(i===1)h+=`<div class="subhead"><span class="nm">On the final</span><span class="ln"></span><span class="ct">12</span></div>`;
+      if(i===13)h+=`<div class="subhead"><span class="nm">Night before</span><span class="ln"></span></div>`;
+      h+=lecRow({num:isLec?lec:(i===0?"·":"★"),ttl,active:!S.allMode&&S.step===i,bar:isLec?barHTML(t):null,
+        acc:S.done[i]?'<span class="tick">✓</span>':(isLec?accTxt(t)[0]:""),accCls:S.done[i]?"":(isLec?accTxt(t)[1]:""),qn:isLec?t.n+" q":"",attr:`data-step="${i}"`});
+    });
+  }else{
+    const v=S.view,pool=VIEWS[v].pool();
+    $("#lecLabel").textContent="Lectures · 12";
+    const ta=tally(pool);const[aa,ac]=accTxt(ta);
+    h+=lecRow({num:"∑",ttl:"All lectures",active:S.lec[v]==="all",bar:barHTML(ta),acc:aa,accCls:ac,qn:ta.n+" q",attr:'data-lec="all"'});
+    h+=`<div class="subhead"><span class="nm">On the final</span><span class="ln"></span><span class="ct">12</span></div>`;
+    for(let l=1;l<=12;l++){const p=pool.filter(q=>q.lec===l);if(!p.length)continue;const t=tally(p);const[a,c]=accTxt(t);
+      h+=lecRow({num:l,ttl:LECS[l],active:S.lec[v]==String(l),bar:barHTML(t),acc:a,accCls:c,qn:t.n+" q",attr:`data-lec="${l}"`});}
+  }
+  $("#leclist").innerHTML=h;
+  $("#leclist").querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{S.allMode=false;go("guide",+b.dataset.step);});
+  $("#leclist").querySelectorAll("[data-lec]").forEach(b=>b.onclick=()=>{S.lec[S.view]=b.dataset.lec;save();render();window.scrollTo(0,0);});
+}
+
+// ── guide ──
+function renderGuide(){
+  const i=Math.max(0,Math.min(S.step,steps.length-1));S.step=i;
+  steps.forEach((el,k)=>el.classList.toggle("hidden",!S.allMode&&k!==i));
+  $("#steps").classList.toggle("allmode",S.allMode);
+  $("#allToggle").textContent=S.allMode?"Step-by-step":"Show whole guide";
+  ["prevBtn","doneBtn","nextBtn"].forEach(id=>$("#"+id).classList.toggle("hidden",S.allMode));
+  $("#prevBtn").disabled=i===0;
+  $("#nextBtn").textContent=i===steps.length-1?"Finish ✓":"Next →";
+  const lec=+steps[i].dataset.lec,isLec=lec>=1&&lec<=12;
+  $("#quizBtn").classList.toggle("hidden",S.allMode||!isLec);
+  if(isLec)$("#quizBtn").textContent=`Quiz L${lec} · ${ALL.filter(q=>q.lec===lec).length} q`;
+  $("#doneBtn").textContent=S.done[i]?"✓ Done":"Mark done";
+  $("#doneBtn").classList.toggle("ok",!!S.done[i]);
+}
+$("#prevBtn").onclick=()=>go("guide",S.step-1);
+$("#nextBtn").onclick=()=>{S.done[S.step]=true;if(S.step<steps.length-1)go("guide",S.step+1);else{save();render();}};
+$("#doneBtn").onclick=()=>{S.done[S.step]=!S.done[S.step];save();render();};
+$("#quizBtn").onclick=()=>{S.lec.mix=steps[S.step].dataset.lec;S.status.mix="all";go("mix");};
+$("#allToggle").onclick=()=>{S.allMode=!S.allMode;save();render();window.scrollTo(0,0);};
+
+// ── questions ──
+function scoped(v){const p=VIEWS[v].pool();return S.lec[v]==="all"?p:p.filter(q=>q.lec===+S.lec[v]);}
+function visible(v){
+  let p=scoped(v);const st=S.status[v];
+  if(st==="new")p=p.filter(q=>status(q)==="new");
+  if(st==="missed")p=p.filter(q=>status(q)==="wrong");
+  if(v==="mix")p=shuffled(p,S.mixSeed*7919+(+S.lec[v]||0));
+  return p;
+}
+function renderAcc(v){
+  const t=tally(scoped(v));
+  const segs=[["all","All"],["new","Unanswered"],["missed","Missed"]].map(([k,l])=>`<button data-st="${k}" class="${S.status[v]===k?"on":""}">${l}${k==="missed"&&t.w?` ${t.w}`:""}</button>`).join("");
+  $("#lecacc").innerHTML=`<span class="l">Accuracy</span><span class="bar">${barHTML(t)}</span><span class="pct">${t.a?Math.round(t.r/t.a*100)+"%":"—"}</span><span class="meta">${t.r} right · ${t.w} wrong · ${t.a} of ${t.n} answered</span><span class="sp"></span><span class="seg">${segs}</span>${v==="mix"?`<button class="smallbtn" id="reshuf">Shuffle</button>`:""}<button class="smallbtn danger" id="resetSet">Reset</button>`;
+  $("#lecacc").querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{S.status[v]=b.dataset.st;save();render();});
+  const rs=$("#reshuf");if(rs)rs.onclick=()=>{S.mixSeed++;save();render();};
+  $("#resetSet").onclick=()=>{const p=scoped(v);if(!p.some(q=>S.ans[q.id]!==undefined))return;
+    if(confirm(`Clear your answers for these ${p.length} questions?`)){p.forEach(q=>delete S.ans[q.id]);save();render();}};
+}
+function cardHTML(q,label){
+  const st=status(q),answered=st!=="new",chosen=S.ans[q.id];
+  let h=`<div class="meta"><span class="tpill ${q.src}">${SRC[q.src]}</span><span class="lec">L${q.lec} · ${esc(LECS[q.lec])}</span><span class="sp"></span><span class="qid">${esc(label)}</span></div><div class="stem">${esc(q.stem)}</div><div class="opts">`;
+  q.order.forEach((oi,pos)=>{let cls="opt",tag="";
+    if(answered){if(oi===q.ans){cls+=" correct";tag=oi===chosen?"✓ Correct":"Correct answer";}else if(oi===chosen){cls+=" wrong";tag="Your answer";}}
+    h+=`<button class="${cls}" data-o="${oi}" ${answered?"disabled":""}><span class="key">${"ABCDEFG"[pos]}</span><span>${esc(q.opts[oi])}</span>${tag?`<span class="tag">${tag}</span>`:""}</button>`;});
+  h+=`</div>`;
+  if(answered){
+    h+=`<div class="explain"><span class="v ${st==="right"?"ok":"bad"}">${st==="right"?"Correct.":"Incorrect."}</span>${esc(q.exp)}${q.note?`<div class="note"><b>Key note:</b> ${esc(q.note)}</div>`:""}</div>
+      <div class="qfoot"><span class="t">${q.src==="P"?"From the question packet":q.src==="T"?"Built from a TQ bullet":"Built from the lecture slides"}</span><span class="sp"></span><button class="smallbtn" data-retry>Try again</button></div>`;}
+  return h;
+}
+function bindCard(el,q,label,v){
+  const refresh=()=>{el.className="q"+(status(q)==="wrong"?" missed":"");el.innerHTML=cardHTML(q,label);bindCard(el,q,label,v);renderAcc(v);renderHeader();renderModes();renderLecs();};
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{S.ans[q.id]=+b.dataset.o;save();refresh();});
+  const r=el.querySelector("[data-retry]");if(r)r.onclick=()=>{delete S.ans[q.id];save();refresh();};
+}
+function renderQ(v){
+  const lec=S.lec[v];
+  $("#qpill").textContent=VIEWS[v].pill;
+  $("#qtitle").textContent=lec==="all"?"All lectures":`${lec} · ${LECS[lec]}`;
+  $("#qsub").textContent=VIEWS[v].sub;
+  renderAcc(v);
+  const list=$("#qlist");list.innerHTML="";
+  const pool=visible(v);
+  if(!pool.length){list.innerHTML=`<div class="empty"><h2>${S.status[v]==="missed"?"Nothing missed here":S.status[v]==="new"?"All answered":"No questions"}</h2><p>${S.status[v]==="missed"?"Every question you’ve answered in this set is right.":S.status[v]==="new"?"You’ve answered every question in this set.":""}</p></div>`;return;}
+  let last=null;
+  pool.forEach((q,i)=>{
+    if(v!=="mix"&&lec==="all"&&q.lec!==last){const g=document.createElement("div");g.className="grouphead";g.innerHTML=`<span class="nm">Lecture ${q.lec} · ${esc(LECS[q.lec])}</span><span class="ln"></span>`;list.appendChild(g);last=q.lec;}
+    const label=v==="packet"?`Packet Q${q.num}`:v==="tq"?`L${q.lec} · Q${q.num}`:`#${i+1} · ${q.src==="P"?"Packet Q"+q.num:"L"+q.lec+" Q"+q.num}`;
+    const el=document.createElement("div");el.className="q"+(status(q)==="wrong"?" missed":"");
+    el.innerHTML=cardHTML(q,label);bindCard(el,q,label,v);list.appendChild(el);
+  });
+}
+
+// ── routing ──
+function go(view,step){S.view=view;if(step!==undefined)S.step=step;save();
+  const h=view==="guide"?`#guide/${S.step}`:`#${view}`;if(location.hash!==h)history.replaceState(null,"",h);render();window.scrollTo(0,0);}
+function render(){
+  $("#v-guide").classList.toggle("hidden",S.view!=="guide");
+  $("#v-q").classList.toggle("hidden",S.view==="guide");
+  if(S.view==="guide")renderGuide();else renderQ(S.view);
+  renderHeader();renderModes();renderLecs();
+}
+document.querySelectorAll("#tabs .hexam").forEach(b=>b.onclick=()=>{if(b.dataset.v==="mix"&&S.status.mix==="missed")S.status.mix="all";go(b.dataset.v);});
+$("#homeBtn").onclick=()=>go("guide",0);
+function fromHash(){const m=location.hash.match(/^#(guide|packet|tq|mix)(?:\/(\d+))?/);if(m){S.view=m[1];if(m[2]!==undefined)S.step=+m[2];}}
+fromHash();
+window.addEventListener("hashchange",()=>{fromHash();render();});
+applyTheme();render();
+window.__HSX={ALL,S};
+})();
+
+</script>
+</body>
+</html>
